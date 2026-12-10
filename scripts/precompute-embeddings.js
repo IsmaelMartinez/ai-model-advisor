@@ -8,6 +8,7 @@ import { pipeline, env } from '@huggingface/transformers';
 import { readFileSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { EMBEDDING_MODEL, EMBEDDING_MODEL_REVISION } from '../src/lib/classification/embeddingModel.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -17,7 +18,7 @@ env.useBrowserCache = false;
 async function main() {
   const tasksPath = resolve(__dirname, '../src/lib/data/tasks.json');
   const outputPath = resolve(__dirname, '../src/lib/data/reference-embeddings.json');
-  const modelName = 'Xenova/all-MiniLM-L6-v2';
+  const modelName = EMBEDDING_MODEL;
 
   console.log('Loading tasks data...');
   const tasksData = JSON.parse(readFileSync(tasksPath, 'utf-8'));
@@ -32,9 +33,12 @@ async function main() {
   }
 
   console.log(`Found ${examples.length} examples to embed.`);
-  console.log(`Loading model: ${modelName}...`);
+  console.log(`Loading model: ${modelName} @ ${EMBEDDING_MODEL_REVISION}...`);
 
-  const embedder = await pipeline('feature-extraction', modelName, { quantized: true });
+  const embedder = await pipeline('feature-extraction', modelName, {
+    revision: EMBEDDING_MODEL_REVISION,
+    quantized: true
+  });
 
   console.log('Computing embeddings...');
   const embeddings = [];
