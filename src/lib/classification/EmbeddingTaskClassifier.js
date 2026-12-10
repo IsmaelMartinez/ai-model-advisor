@@ -9,6 +9,7 @@
  */
 
 import { pipeline, env } from '@huggingface/transformers';
+import { EMBEDDING_MODEL, EMBEDDING_MODEL_REVISION } from './embeddingModel.js';
 // Bundled ONNX Runtime files so the strict CSP does not need to allow a CDN.
 import ortWasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 import ortMjsUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url';
@@ -33,7 +34,11 @@ if (isBrowser) {
 export class EmbeddingTaskClassifier {
   constructor(options = {}) {
     // Model configuration
-    this.modelName = options.modelName || 'Xenova/all-MiniLM-L6-v2';
+    this.modelName = options.modelName || EMBEDDING_MODEL;
+    // The pinned commit only exists in the default repo; a caller who swaps the
+    // model must pass its own revision or gets that repo's main branch.
+    this.modelRevision = options.modelRevision
+      || (this.modelName === EMBEDDING_MODEL ? EMBEDDING_MODEL_REVISION : 'main');
     this.topK = options.topK || 5;
     this.votingMethod = options.votingMethod || 'weighted';
     this.confidenceThreshold = options.confidenceThreshold || 0.70;
@@ -91,6 +96,7 @@ export class EmbeddingTaskClassifier {
       
       // Load the embedding model
       this.embedder = await pipeline('feature-extraction', this.modelName, {
+        revision: this.modelRevision,
         quantized: true,
         progress_callback: (progress) => {
           // transformers.js reports the combined progress of all files as 'progress_total'

@@ -17,8 +17,16 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Enable auto-merge on non-major updates
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+      # Allow-lists, not deny-lists: if fetch-metadata cannot classify a PR its
+      # outputs are empty, and an empty value must not qualify for auto-merge.
+      # Only patch/minor npm bumps of dev or transitive dependencies merge
+      # unattended. GitHub Actions bumps and the runtime dependency shipped to
+      # the browser wait for a human merge.
+      - name: Enable auto-merge on patch/minor dev and transitive npm updates
+        if: >-
+          contains(fromJSON('["version-update:semver-patch","version-update:semver-minor"]'), steps.metadata.outputs.update-type)
+          && steps.metadata.outputs.package-ecosystem == 'npm_and_yarn'
+          && contains(fromJSON('["direct:development","indirect"]'), steps.metadata.outputs.dependency-type)
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
