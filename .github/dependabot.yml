@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week before proposing a new release, so a compromised or
+    # yanked version is usually caught upstream before it reaches a PR here.
+    cooldown:
+      default-days: 7
     groups:
       # Keep SvelteKit + vite + vite-plugin-svelte + svelte bumped together.
       # These share peer-dep constraints, so splitting them across PRs causes
@@ -22,6 +26,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week before proposing a new release, so a compromised or
+    # yanked version is usually caught upstream before it reaches a PR here.
+    cooldown:
+      default-days: 7
     groups:
       # Single weekly PR for all action bumps to minimize noise,
       # mirroring the npm dev-dependencies grouping above.
