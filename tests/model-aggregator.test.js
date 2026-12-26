@@ -683,6 +683,44 @@ describe('ModelAggregator', () => {
       expect(merged.models.filter(m => m.tasks.some(t => t.subcategory === 'image_classification'))).toHaveLength(5);
     });
 
+    test('holds places for browser-ready models that smaller non-browser models would crowd out', () => {
+      const t = [task('text_classification', 'natural_language_processing')];
+      const browser = { deploymentOptions: ['browser', 'edge'], frameworks: ['ONNX'], downloads: 1 };
+      const agg = aggregatorWith([
+        model('curated/server', 480, t, { specialization: 'domain:finance' })
+      ]);
+
+      const merged = agg.mergeWithExistingData([
+        ...[1, 2, 3, 4, 5, 6].map(i => model(`tiny/m${i}`, i, t, { downloads: 1000 })),
+        ...[1, 2, 3, 4].map(i => model(`Xenova/m${i}`, 100 * i, t, browser))
+      ]);
+
+      const ids = merged.models.map(m => m.huggingFaceId);
+      expect(ids).toHaveLength(5);
+      expect(ids.filter(id => id.startsWith('Xenova/')).sort()).toEqual(['Xenova/m1', 'Xenova/m2', 'Xenova/m3']);
+      expect(ids).toContain('curated/server');
+    });
+
+    test('reports browser mirrors that are gone or have no ONNX weights', async () => {
+      const agg = aggregatorWith([]);
+      const hub = {
+        'Xenova/good': { siblings: [{ rfilename: 'onnx/model.onnx' }] },
+        'Xenova/empty': { siblings: [{ rfilename: 'config.json' }] }
+      };
+      agg.getDetailedModelInfo = async id => hub[id] ?? null;
+
+      const broken = await agg.findBrokenMirrors([
+        { huggingFaceId: 'a/none' },
+        { huggingFaceId: 'a/good', browserModelId: 'Xenova/good' },
+        { huggingFaceId: 'a/empty', browserModelId: 'Xenova/empty' },
+        { huggingFaceId: 'a/gone', browserModelId: 'Xenova/gone' }
+      ]);
+
+      expect(broken.map(b => b.mirror)).toEqual(['Xenova/empty', 'Xenova/gone']);
+      const body = agg.formatChangeSummary({ added: [], removed: [], updated: [], sizeChanged: [], brokenMirrors: broken });
+      expect(body).toContain('`Xenova/empty` (for `a/empty`) has no .onnx files');
+    });
+
     test('curated runtime metadata and sourced accuracy beat the generated defaults', () => {
       const curated = { browser: { framework: 'transformers.js', backend: ['wasm', 'webgpu'], tested: true } };
       const sourced = { metric: 'mAP', value: 0.5, source: 'paper' };

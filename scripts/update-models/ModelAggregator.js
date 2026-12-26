@@ -23,6 +23,9 @@ const DTYPE_BYTES = {
 const MAX_FAILURE_RATE = 0.1;
 const MAX_RETRIES = 5;
 const MAX_MODELS_PER_TIER = 5;
+// Slots per task and tier held for browser-ready models, which would otherwise be
+// crowded out by smaller or more downloaded models that cannot run in a browser
+const MIN_BROWSER_MODELS_PER_TIER = 3;
 
 // JSON with sorted object keys, so equal models compare equal whatever their field order
 const canonical = value => JSON.stringify(value, (key, val) =>
@@ -94,6 +97,10 @@ export class ModelAggregator {
       const mergedData = this.mergeWithExistingData(processedModels);
 
       const changes = this.summarizeChanges(this.currentModels, mergedData);
+      changes.brokenMirrors = await this.findBrokenMirrors(mergedData.models);
+      for (const { mirror, reason } of changes.brokenMirrors) {
+        console.warn(`   ⚠️ browserModelId ${mirror}: ${reason}`);
+      }
       this.stats.added = changes.added.length;
       this.stats.updated = changes.updated.length;
 
@@ -338,6 +345,23 @@ export class ModelAggregator {
   }
 
   /**
+   * Check that every browserModelId still points at a repo with .onnx weights
+   */
+  async findBrokenMirrors(models) {
+    const broken = [];
+    for (const { huggingFaceId, browserModelId: mirror } of models) {
+      if (!mirror) continue;
+      const info = await this.getDetailedModelInfo(mirror);
+      if (!info) {
+        broken.push({ huggingFaceId, mirror, reason: 'could not be read from the Hub' });
+      } else if (!info.siblings?.some(f => f.rfilename?.endsWith('.onnx'))) {
+        broken.push({ huggingFaceId, mirror, reason: 'has no .onnx files' });
+      }
+    }
+    return broken;
+  }
+
+  /**
    * Extract and standardize model metadata
    */
   async extractModelMetadata(rawModel, detailedInfo) {
@@ -450,7 +474,7 @@ export class ModelAggregator {
     for (const group of groups.values()) {
       const touched = group.some(entry => freshIds.has(entry.model.huggingFaceId));
       const ranked = touched
-        ? this.sortModelsByRelevance(group.map(entry => entry.model)).slice(0, MAX_MODELS_PER_TIER)
+        ? this.selectForTier(this.sortModelsByRelevance(group.map(entry => entry.model)))
         : group.map(entry => entry.model);
       for (const model of ranked) {
         keptTasks.get(model).add(group.find(entry => entry.model === model).task);
@@ -460,6 +484,25 @@ export class ModelAggregator {
     return models
       .filter(model => keptTasks.get(model).size > 0)
       .map(model => ({ ...model, tasks: model.tasks.filter(task => keptTasks.get(model).has(task)) }));
+  }
+
+  /**
+   * Take the top MAX_MODELS_PER_TIER of a ranked list, holding up to
+   * MIN_BROWSER_MODELS_PER_TIER places for browser-ready models. Curated models
+   * (with a specialization) are never displaced by the reservation.
+   */
+  selectForTier(ranked) {
+    const isBrowser = model => model.deploymentOptions?.includes('browser');
+    const selected = ranked.slice(0, MAX_MODELS_PER_TIER);
+    const waiting = ranked.slice(MAX_MODELS_PER_TIER).filter(isBrowser);
+
+    while (waiting.length && selected.filter(isBrowser).length < MIN_BROWSER_MODELS_PER_TIER) {
+      const displaced = selected.findLastIndex(model => !isBrowser(model) && !model.specialization);
+      if (displaced === -1) break;
+      selected.splice(displaced, 1);
+      selected.push(waiting.shift());
+    }
+    return selected;
   }
 
   // === Utility Methods ===
@@ -800,6 +843,7 @@ export class ModelAggregator {
     return [
       '## Automated model dataset update',
       `\nRefreshed ${summary.updated.length} existing models.`,
+      section('Browser mirrors to fix', (summary.brokenMirrors || []).map(m => `\`${m.mirror}\` (for \`${m.huggingFaceId}\`) ${m.reason}`)),
       section('Added', summary.added.map(m => `\`${m.id}\` (${m.sizeMB} MB)`)),
       section('Removed', summary.removed.map(id => `\`${id}\``)),
       section('Size changes', summary.sizeChanged.map(c => `\`${c.id}\`: ${c.from} MB to ${c.to} MB`))
