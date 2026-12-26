@@ -15,7 +15,7 @@ Position the product as "find AI you can run without a server".
 - Models carry `deploymentOptions` and, where verified, `runtime.browser` metadata (framework, backend, tested), and the UI shows an Edge-Ready or Edge-Compatible badge.
 - `tasks.json` labels each task with an edge maturity level so the UI is honest about which tasks work well on-device.
 - Results can be filtered by where the model should run (browser, edge or mobile, cloud) and are always ranked smaller first.
-- Large server-class models stay in the data but rank last (the xlarge tier is still undecided, see `ROADMAP.md`).
+- Large server-class models stay in the data but rank last (the xlarge tier is closed by default, see ADR-0010).
 - Reference embeddings are precomputed at build time so the classifier starts faster.
 
 ## Consequences

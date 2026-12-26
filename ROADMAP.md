@@ -12,18 +12,18 @@ Pick the first unchecked item under Next Steps, read its issue, and do the work 
 
 ### Phase 0 — fix what visitors see
 
-- [ ] #218 CSP commented out in production; self-host the ONNX runtime so enforcing it does not break the classifier
-- [ ] #219 Model updater writes wrong sizes, swallows HF 429s and auto-merges before CI
-- [ ] #220 Clean up misleading `models.json` entries (after #219)
-- [ ] #221 Deep links wait for the classifier download, plus small UI bugs
+- [x] #218 CSP commented out in production; self-host the ONNX runtime so enforcing it does not break the classifier
+- [x] #219 Model updater writes wrong sizes, swallows HF 429s and auto-merges before CI
+- [x] #220 Clean up misleading `models.json` entries (after #219)
+- [x] #221 Deep links wait for the classifier download, plus small UI bugs
 
 ### Phase 1 — data model
 
-- [ ] #222 Flat, schema-validated `models.json` with tier and environmental score derived from size
+- [x] #222 Flat, schema-validated `models.json` with tier and environmental score derived from size
 
 ### Phase 2 — code
 
-- [ ] #223 Remove dead code and lazy-load the embedding classifier
+- [x] #223 Remove dead code and lazy-load the embedding classifier
 
 ### Phase 3 — tests
 
@@ -31,12 +31,18 @@ Pick the first unchecked item under Next Steps, read its issue, and do the work 
 
 ### Phase 4 — docs and CI
 
-- [ ] #225 Consolidate docs (this file absorbs the former `project-status.md` and `project-vision.md`) and make the data reusable
-- [ ] #226 CI hardening: `npm ci`, pinned actions, failing OSV scan
+- [x] #225 Consolidate docs (this file absorbs the former `project-status.md` and `project-vision.md`) and make the data reusable
+- [x] #226 CI hardening: `npm ci`, pinned actions, failing OSV scan
 
-## Open decision
+## Decided
 
-Whether to keep the MiniLM classifier, lazy-loaded behind "Describe your task", or drop it for keyword pre-fill only. The recommendation is to keep it: it measures 95.3% category accuracy on a leave-one-out check over the committed reference embeddings, and lazy loading removes the ~52 MB first-visit cost for everyone who uses the dropdowns. This is settled in #223.
+The MiniLM classifier stays, loaded only when "Describe your task instead" opens. Models over 20 GB are listed but closed by default ([ADR-0010](docs/adrs/adr-0010-task-list-ui.md)).
+
+## Still open
+
+- #224: one Playwright smoke test in CI. The rest of the issue is done.
+- `time_series/anomaly_detection` has no models, so the site hides it. Seed it or drop it.
+- No browser model has been tested in a browser, so every one is labelled "not yet tested by us".
 
 ## Vision
 

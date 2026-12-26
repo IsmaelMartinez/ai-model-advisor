@@ -1,4 +1,5 @@
 import { describe, test, expect, vi } from 'vitest';
+import { BrowserTaskClassifier } from '../src/lib/classification/BrowserTaskClassifier.js';
 import referenceData from '../src/lib/data/reference-embeddings.json';
 import tasksData from '../src/lib/data/tasks.json';
 
@@ -9,13 +10,13 @@ vi.mock('@huggingface/transformers', () => ({
   pipeline: vi.fn()
 }));
 
+const { pipeline } = await import('@huggingface/transformers');
 const { EmbeddingTaskClassifier } = await import('../src/lib/classification/EmbeddingTaskClassifier.js');
 
 /** A classifier whose embedder maps every text to the vector given by `embed`. */
-function classifierWith(references, embed, options = {}) {
-  const classifier = new EmbeddingTaskClassifier(options);
-  classifier.initialized = true;
-  classifier.referenceEmbeddings = references;
+function classifierWith(references, embed) {
+  const classifier = new EmbeddingTaskClassifier();
+  classifier.references = references;
   classifier.embedder = async text => ({ data: Float32Array.from(embed(text)) });
   return classifier;
 }
@@ -43,8 +44,6 @@ describe('EmbeddingTaskClassifier.classify (stub embedder)', () => {
       category: 'computer_vision',
       subcategory: 'image_classification'
     });
-    expect(result.votesForWinner).toBe(2);
-    expect(result.totalVotes).toBe(3);
   });
 
   test('weights votes by similarity, so one very close example can outvote several distant ones', async () => {
@@ -60,7 +59,6 @@ describe('EmbeddingTaskClassifier.classify (stub embedder)', () => {
     // 1 exact match (similarity 1.0) beats 2 weak ones (0.1 each) although a plain majority would say vision
     expect(result.predictions[0].category).toBe('speech_processing');
     expect(result.predictions[0].score).toBeCloseTo(1 / 1.2, 5);
-    expect(result.votesForWinner).toBe(1);
     expect(result.predictions.reduce((sum, p) => sum + p.score, 0)).toBeCloseTo(1, 5);
   });
 
@@ -71,8 +69,7 @@ describe('EmbeddingTaskClassifier.classify (stub embedder)', () => {
 
     expect(top1.predictions).toHaveLength(1);
     expect(top1.confidence).toBeCloseTo(1, 5);
-    expect(top1.confidenceLevel).toBe('high');
-    expect(top1.similarExamples[0]).toMatchObject({ category: 'speech_processing', similarity: '100%' });
+    expect(top1.predictions[0].category).toBe('speech_processing');
   });
 
   test('embeds the input text exactly once per classification', async () => {
@@ -83,7 +80,6 @@ describe('EmbeddingTaskClassifier.classify (stub embedder)', () => {
 
     expect(embed).toHaveBeenCalledTimes(1);
     expect(embed).toHaveBeenCalledWith('forecast sales');
-    expect(classifier.metrics.classificationCount).toBe(1);
   });
 });
 
@@ -129,5 +125,71 @@ describe('reference-embeddings.json', () => {
     // Measured at 95.3% / 74.7% (the earlier 98.3% claim could not be reproduced).
     expect(category).toBeGreaterThanOrEqual(0.94);
     expect(subcategory).toBeGreaterThanOrEqual(0.72);
+  });
+});
+
+describe('EmbeddingTaskClassifier.initialize', () => {
+  test('reports the combined download percentage emitted by transformers.js', async () => {
+    pipeline.mockImplementationOnce(async (_task, _model, { progress_callback: report }) => {
+      report({ status: 'progress', file: 'model.onnx', progress: 40 });
+      report({ status: 'progress_total', progress: 40 });
+      report({ status: 'progress_total', progress: 100 });
+      return async () => ({ data: new Float32Array(384) });
+    });
+    const events = [];
+    const classifier = new EmbeddingTaskClassifier({ onProgress: e => events.push(e) });
+
+    expect(await classifier.initialize()).toEqual({ success: true });
+
+    expect(events.filter(e => e.status === 'downloading').map(e => e.progress)).toEqual([40, 100]);
+    expect(events.at(-1).status).toBe('ready');
+  });
+
+  test('reports a failed download instead of throwing', async () => {
+    pipeline.mockRejectedValueOnce(new Error('offline'));
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    expect(await new EmbeddingTaskClassifier().initialize()).toEqual({ success: false, error: 'offline' });
+
+    logged.mockRestore();
+  });
+});
+
+describe('BrowserTaskClassifier (keywords)', () => {
+  const classifier = new BrowserTaskClassifier();
+  const topTask = async text => (await classifier.classify(text)).subcategoryPredictions[0]?.subcategory;
+
+  test.each([
+    'refactor this code module',
+    'code review for this repository',
+    'debug this javascript code',
+    'write code to parse data',
+    'coding help with python class',
+    'write function to validate input',
+    'I want to review some code written in python',
+    'can you help me review this python script',
+    'need assistance with a code review task'
+  ])('"%s" is a code task', async text => {
+    expect(await topTask(text)).toBe('code_assistant');
+  });
+
+  test.each([
+    'classify customer support tickets',
+    'analyze sentiment in reviews',
+    'translate text to Spanish'
+  ])('"%s" is not a code task', async text => {
+    expect(await topTask(text)).not.toBe('code_assistant');
+  });
+
+  test('a chatbot answering from a FAQ is a language task', async () => {
+    const { subcategoryPredictions } = await classifier.classify(
+      'I want to create a chatbot that uses a FAQ to answer users questions');
+    expect(subcategoryPredictions[0].category).toBe('natural_language_processing');
+  });
+
+  test.each(['', 'zzz qqq'])('falls back to broad categories for %j', async text => {
+    const result = await classifier.classify(text);
+    expect(result.predictions.length).toBeGreaterThan(0);
+    expect(result.confidence).toBeGreaterThan(0);
   });
 });

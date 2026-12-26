@@ -4,11 +4,11 @@ Find AI models you can run in the browser, on mobile or at the edge, with no ser
 
 **[Try it →](https://ismaelmartinez.github.io/ai-model-advisor)**
 
-![Speech recognition models that run in the browser](docs/screenshot.webp)
+![Speech recognition models listed by size](docs/screenshot.webp)
 
 ## Example
 
-Choose Speech Processing, Speech Recognition and "Browser" to see the Whisper and wav2vec models that can run on-device, smallest first. Or open "Describe your task" and type "transcribe audio recordings of meetings into text" and the form fills itself in.
+Pick Speech Recognition to see its models, smallest first, then filter to the ones that run in a browser or on a phone, laptop or edge device. Or open "Describe your task instead", type "transcribe audio recordings of meetings into text" and follow the suggested task.
 
 Every search has a shareable URL:
 
@@ -16,7 +16,7 @@ Every search has a shareable URL:
 https://ismaelmartinez.github.io/ai-model-advisor/?category=speech_processing&task=speech_recognition&deploy=browser
 ```
 
-`category` and `task` use the keys from `src/lib/data/tasks.json`; `deploy` is optional (`browser`, `edge` or `cloud`).
+`category` and `task` use the keys from `src/lib/data/tasks.json`; `deploy` is optional (`browser` or `edge`).
 
 ## How it works
 
@@ -44,7 +44,7 @@ The data is a flat list in `src/lib/data/models.json`, validated by `src/lib/dat
 2. Run `npm test`.
 3. Open a pull request.
 
-The full field reference and how the weekly updater works are in [docs/model-data.md](docs/model-data.md). The model list is also meant to be reusable: `models.json` and its schema are plain JSON.
+The full field reference and how the weekly updater works are in [docs/model-data.md](docs/model-data.md). The model list is reusable: it is published as plain JSON at [`models.json`](https://ismaelmartinez.github.io/ai-model-advisor/models.json), with its [schema](https://ismaelmartinez.github.io/ai-model-advisor/models.schema.json).
 
 ## Deployment
 
