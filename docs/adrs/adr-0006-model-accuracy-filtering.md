@@ -83,7 +83,7 @@ User adjusts slider → Filter saved to localStorage → Models filtered → Dis
 npm test  # Includes accuracy filter tests
 ```
 
-Test coverage in `tests/accuracy-filter.test.js`
+Test coverage in `tests/model-selector.test.js`
 
 ---
 

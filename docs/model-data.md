@@ -12,6 +12,10 @@ Tier and environmental score are not stored. They are derived from `sizeMB` when
 
 `browserModelId` names an ONNX mirror (for example `Xenova/whisper-tiny`) to load in the browser when the original repository has no ONNX weights. `specialization` tags a model that is task, domain or language specific (`task:tables`, `domain:finance`, `language:english`); tag it when reviewing the update PR after checking the model card.
 
+## Reusing the data
+
+The site publishes the file and its schema at `/models.json` and `/models.schema.json`. Check `schemaVersion` (now 2) before reading it: it changes when the format does.
+
 ## Adding a model by hand
 
 1. Add an entry to `models` in `models.json` with the fields above. Take `sizeMB` from the Hub (the size of one complete set of weights, in MB), not from a guess.
@@ -23,4 +27,4 @@ Tier and environmental score are not stored. They are derived from `sizeMB` when
 
 `.github/workflows/models-updater.yml` runs on Mondays at 03:00 UTC (and on demand) and opens a pull request with the changes; nothing is merged automatically. The PR body lists added and removed models and size changes, and the PR runs the same checks as any other.
 
-The script (`npm run update-models`, code in `scripts/update-models/`) fetches the most downloaded models per task plus the Xenova and onnx-community ONNX models, reads file sizes from the Hub (`?blobs=true`) or safetensors parameter counts, retries rate-limited requests with backoff, and fails if more than 10% of requests fail. Fresh data replaces the stored copy of a model; `specialization`, `runtime` and `browserModelId` are kept. Add an `HF_TOKEN` repository secret to raise the Hub rate limit. `npm run update-models:dry-run` previews a run locally.
+The script (`npm run update-models`, code in `scripts/update-models/`) fetches the most downloaded models per task plus the Xenova and onnx-community ONNX models, reads file sizes from the Hub (`?blobs=true`) or safetensors parameter counts, retries rate-limited requests with backoff, and fails if more than 10% of requests fail. Fresh data replaces the stored copy of a model; `specialization`, `runtime` and `browserModelId` are kept. Add an `HF_TOKEN` repository secret to raise the Hub rate limit. Each task keeps at most 5 models per size tier, and up to 3 of those places are held for browser-ready models so that smaller models which cannot run in a browser do not push them out. Every `browserModelId` is checked for `.onnx` files and problems are listed at the top of the PR body. `npm run update-models:dry-run` previews a run locally.

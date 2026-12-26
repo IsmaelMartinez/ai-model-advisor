@@ -1,12 +1,12 @@
 {
   "name": "AI Model Advisor",
   "short_name": "AIModelAdvisor",
-  "description": "Find the most environmentally efficient AI models for your task",
+  "description": "Find AI models that run on your own device",
   "start_url": "/ai-model-advisor/",
   "scope": "/ai-model-advisor/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4CAF50",
+  "background_color": "#f1f5f3",
+  "theme_color": "#08704a",
   "orientation": "any",
   "icons": [
     {

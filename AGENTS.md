@@ -28,11 +28,13 @@ npm run update-models:dry-run     # Preview an update
 ## Core Architecture
 
 **Application:**
-- `src/routes/+page.svelte` - main UI and application logic
-- `src/components/TaskForm.svelte`, `RecommendationDisplay.svelte` - form and results
+- `src/routes/+page.svelte` - page layout; reads the selected task and filter from the URL, which is the only state (tasks and filters are links)
+- `src/components/` - `TaskPicker` (all tasks as links), `TaskDescriber` (free text to suggested tasks), `Results` and `ModelRow` (list grouped by size)
+- `src/app.css` - colours (light and dark) and base styles; `src/lib/format.js` - display helpers
+- `src/routes/models.json/`, `models.schema.json/` - publish the data as static files
 - `src/lib/recommendation/ModelSelector.js` - "smaller is better" ranking; derives tier and environmental score from `sizeMB`
 - `src/lib/classification/EmbeddingTaskClassifier.js` - MiniLM similarity classifier, dynamically imported on demand
-- `src/lib/classification/BrowserTaskClassifier.js` - keyword classifier used until (or instead of) the embedding classifier
+- `src/lib/classification/BrowserTaskClassifier.js` - keyword classifier used until, or instead of, the embedding classifier
 - `src/service-worker.js` - offline cache, named per build
 
 **Data (`src/lib/data/`):**
@@ -47,7 +49,7 @@ npm run update-models:dry-run     # Preview an update
 
 ### Classification
 
-The embedding classifier compares the text with the reference examples and takes a similarity-weighted vote of the top 5 (measured leave-one-out: 95.3% category, 74.7% subcategory; a floor is enforced in `tests/embedding-classifier.test.js`). Until it has loaded, or if it fails, the keyword classifier answers. The dropdowns and shared links (`?category=&task=&deploy=`) work without any classifier.
+The embedding classifier compares the text with the reference examples and takes a similarity-weighted vote of the top 5 (measured leave-one-out: 95.3% category, 74.7% subcategory; a floor is enforced in `tests/classification.test.js`). Until it has loaded, or if it fails, the keyword classifier answers. The task list and shared links (`?category=&task=&deploy=`) work without any classifier.
 
 ### Environmental scoring
 
@@ -59,7 +61,7 @@ A size heuristic derived at load time: up to 500 MB scores 1, up to 4 GB scores 
 
 - **Smaller is better:** rank by tier, then size (`ModelSelector.rankBySize`).
 - **Static only:** no backend; all inference runs in the browser. Keep the initial JavaScript small and load heavy code lazily.
-- **Accessibility:** keyboard navigation, ARIA labels and live regions (see `+page.svelte`).
+- **Accessibility:** keyboard navigation, ARIA labels and live regions; choosing a task moves focus to the results heading. Use Svelte 5 runes.
 - **WebGPU:** keep the COOP/COEP headers and the `optimizeDeps.exclude` for `@huggingface/transformers` in `vite.config.js`.
 - **Tests:** `npm test`. Ranking and selection tests use the fixture in `tests/fixtures/models.js`, not the live `models.json`, so data updates cannot break them.
 - **Decisions:** record architectural changes as ADRs in `docs/adrs/`.
