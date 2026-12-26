@@ -9,8 +9,13 @@
 
   let open = $state(false);
   let text = $state('');
-  let suggestions = $state([]);
+  /** Predicted tasks, best first */
+  let predictions = $state([]);
   let searched = $state(false);
+  // Looked up on render, so the links follow the current device filter
+  const suggestions = $derived(
+    predictions.map((p) => findTask(p.category, p.subcategory)).filter(Boolean).slice(0, 3)
+  );
   /** @type {'idle' | 'loading' | 'ready' | 'failed'} */
   let modelStatus = $state('idle');
   let progress = $state(0);
@@ -55,7 +60,7 @@
     const request = ++latestRequest;
     const description = text.trim();
     if (description.length < 4) {
-      suggestions = [];
+      predictions = [];
       searched = false;
       return;
     }
@@ -70,10 +75,7 @@
     // A slower answer to an older text must not replace a newer one
     if (request !== latestRequest) return;
 
-    suggestions = result.subcategoryPredictions
-      .map((p) => findTask(p.category, p.subcategory))
-      .filter(Boolean)
-      .slice(0, 3);
+    predictions = result.subcategoryPredictions;
     searched = true;
   }
 </script>

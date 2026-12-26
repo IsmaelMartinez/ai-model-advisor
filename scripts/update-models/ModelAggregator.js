@@ -101,6 +101,8 @@ export class ModelAggregator {
       for (const { mirror, reason } of changes.brokenMirrors) {
         console.warn(`   ⚠️ browserModelId ${mirror}: ${reason}`);
       }
+      // The mirror checks make Hub requests too, so check again before saving
+      this.assertFailureRateAcceptable();
       this.stats.added = changes.added.length;
       this.stats.updated = changes.updated.length;
 

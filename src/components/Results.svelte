@@ -36,7 +36,6 @@
         href={filter.href}
         aria-current={filter.value === deploy ? 'true' : undefined}
         data-sveltekit-reset="false"
-        data-sveltekit-replacestate
       >
         {filter.label} <span>{filter.count}</span>
       </a>

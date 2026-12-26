@@ -721,6 +721,23 @@ describe('ModelAggregator', () => {
       expect(body).toContain('`Xenova/empty` (for `a/empty`) has no .onnx files');
     });
 
+    test('does not save when the mirror checks push the failure rate over the limit', async () => {
+      const agg = aggregatorWith([model('a/b', 10, [task('image_classification')], { browserModelId: 'Xenova/b' })]);
+      agg.fetchHuggingFaceModels = async () => [];
+      agg.processModels = async () => [model('c/d', 10, [task('image_classification')], { downloads: 1 })];
+      agg.getDetailedModelInfo = async () => {
+        agg.stats.requests++;
+        agg.stats.failedRequests++;
+        return null;
+      };
+      agg.saveModelsData = vi.fn();
+
+      const result = await agg.aggregateModels();
+
+      expect(result.success).toBe(false);
+      expect(agg.saveModelsData).not.toHaveBeenCalled();
+    });
+
     test('curated runtime metadata and sourced accuracy beat the generated defaults', () => {
       const curated = { browser: { framework: 'transformers.js', backend: ['wasm', 'webgpu'], tested: true } };
       const sourced = { metric: 'mAP', value: 0.5, source: 'paper' };
