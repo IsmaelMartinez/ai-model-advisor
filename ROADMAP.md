@@ -42,7 +42,7 @@ The MiniLM classifier stays, loaded only when "Describe your task instead" opens
 
 - #224: one Playwright smoke test in CI. The rest of the issue is done.
 - `time_series/anomaly_detection` has no models, so the site hides it. Seed it or drop it.
-- No browser model has been tested in a browser, so every one is labelled "not yet tested by us".
+- Only 1 of the 20 browser models (`onnx-community/rfdetr_large-ONNX`) is marked as tested in a browser. The rest are labelled "not yet tested by us".
 
 ## Vision
 
