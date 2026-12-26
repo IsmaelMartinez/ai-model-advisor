@@ -63,17 +63,19 @@
   {/each}
 
   {#if oversized.length}
-    <!-- Out of scope for "no server", so available but closed -->
-    <details>
-      <summary>
-        {oversized.length} {oversized.length === 1 ? 'model' : 'models'} over 20 GB, which {oversized.length === 1 ? 'needs' : 'need'} a server
-      </summary>
-      <ol>
-        {#each oversized as model (model.id)}
-          <ModelRow {model} />
-        {/each}
-      </ol>
-    </details>
+    <!-- Out of scope for "no server", so available but closed, again for each new task -->
+    {#key task.key}
+      <details>
+        <summary>
+          {oversized.length} {oversized.length === 1 ? 'model' : 'models'} over 20 GB, which {oversized.length === 1 ? 'needs' : 'need'} a server
+        </summary>
+        <ol>
+          {#each oversized as model (model.id)}
+            <ModelRow {model} />
+          {/each}
+        </ol>
+      </details>
+    {/key}
   {/if}
 
   {#if grouped.totalShown > 0}
