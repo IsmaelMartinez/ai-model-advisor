@@ -72,6 +72,8 @@
       result = await (embeddingClassifier ?? keywordClassifier).classify(description);
     } catch (error) {
       console.warn('Embedding classification failed, using keywords:', error);
+      embeddingClassifier = undefined;
+      modelStatus = 'failed';
       result = await keywordClassifier.classify(description);
     }
     // A slower answer to an older text must not replace a newer one
@@ -113,7 +115,7 @@
       {#if modelStatus === 'loading'}
         Matching on keywords while a small language model downloads (about 50 MB, first time only){progress > 0 ? `: ${progress}%` : ''}.
       {:else if modelStatus === 'failed'}
-        The language model could not be downloaded, so suggestions use keywords only.
+        The language model is not available, so suggestions use keywords only.
       {:else if modelStatus === 'ready'}
         Matched by a language model running in this tab. Your text is not sent anywhere.
       {/if}
