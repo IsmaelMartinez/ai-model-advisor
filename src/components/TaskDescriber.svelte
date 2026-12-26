@@ -52,6 +52,8 @@
   }
 
   function scheduleSuggest() {
+    // Any answer still on its way is for the old text
+    latestRequest++;
     clearTimeout(timer);
     timer = setTimeout(suggest, 300);
   }
