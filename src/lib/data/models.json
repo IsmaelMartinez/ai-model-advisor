@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "lastUpdated": "2026-11-06",
+  "lastUpdated": "2026-12-28",
   "models": [
     {
       "id": "timm_mobilenetv3_large_100.ra_in1k",
@@ -18,9 +18,15 @@
       ],
       "frameworks": [
         "PyTorch",
-        "Transformers.js"
+        "ONNX"
       ],
-      "lastUpdated": "2025-12-18",
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "image_classification"
+        }
+      ],
+      "lastUpdated": "2025-01-20",
       "runtime": {
         "browser": {
           "framework": "transformers.js",
@@ -30,59 +36,7 @@
           "tested": false
         }
       },
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "image_classification"
-        }
-      ],
       "browserModelId": "onnx-community/mobilenetv3_large_100.ra_in1k"
-    },
-    {
-      "id": "timm_mobilenetv4_conv_large.e600_r384_in1k",
-      "name": "Mobilenetv4 Conv Large.E600 R384 In1k",
-      "huggingFaceId": "timm/mobilenetv4_conv_large.e600_r384_in1k",
-      "description": "Mobilenetv4 Conv Large.E600 R384 In1k model for image classification",
-      "sizeMB": 125,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-01-21",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "image_classification"
-        }
-      ]
-    },
-    {
-      "id": "timm_tf_mobilenetv3_large_minimal_100.in1k",
-      "name": "Tf Mobilenetv3 Large Minimal 100.In1k",
-      "huggingFaceId": "timm/tf_mobilenetv3_large_minimal_100.in1k",
-      "description": "Tf Mobilenetv3 Large Minimal 100.In1k model for image classification",
-      "sizeMB": 15,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-01-21",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "image_classification"
-        }
-      ]
     },
     {
       "id": "timm_convnextv2_large.fcmae_ft_in22k_in1k_384",
@@ -98,13 +52,13 @@
       "frameworks": [
         "PyTorch"
       ],
-      "lastUpdated": "2025-01-21",
       "tasks": [
         {
           "category": "computer_vision",
           "subcategory": "image_classification"
         }
-      ]
+      ],
+      "lastUpdated": "2025-01-21"
     },
     {
       "id": "timm_convnext_large.fb_in22k_ft_in1k_384",
@@ -135,7 +89,6 @@
       "description": "Nsfw Image Detection model for image classification",
       "sizeMB": 327,
       "accuracy": null,
-      "specialization": "task:nsfw",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -145,13 +98,14 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "computer_vision",
           "subcategory": "image_classification"
         }
-      ]
+      ],
+      "lastUpdated": "2026-09-07",
+      "specialization": "task:nsfw"
     },
     {
       "id": "dima806_fairface_age_image_detection",
@@ -203,30 +157,6 @@
       ]
     },
     {
-      "id": "vit_base_patch16_224",
-      "name": "Vision Transformer Base",
-      "huggingFaceId": "google/vit-base-patch16-224",
-      "description": "Transformer architecture applied to image classification",
-      "sizeMB": 330,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-06-05",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "image_classification"
-        }
-      ]
-    },
-    {
       "id": "microsoft_swin-large-patch4-window7-224",
       "name": "Swin Large Patch4 Window7 224",
       "huggingFaceId": "microsoft/swin-large-patch4-window7-224",
@@ -246,173 +176,6 @@
         {
           "category": "computer_vision",
           "subcategory": "image_classification"
-        }
-      ]
-    },
-    {
-      "id": "efficientnet_b7",
-      "name": "EfficientNet B7",
-      "huggingFaceId": "google/efficientnet-b7",
-      "description": "Large, high-accuracy CNN for demanding applications",
-      "sizeMB": 255,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-08-30",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "image_classification"
-        }
-      ]
-    },
-    {
-      "id": "google_vit-large-patch16-384",
-      "name": "Vit Large Patch16 384",
-      "huggingFaceId": "google/vit-large-patch16-384",
-      "description": "Vit Large Patch16 384 model for image classification",
-      "sizeMB": 1163,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "image_classification"
-        }
-      ]
-    },
-    {
-      "id": "ustc-community_dfine-xlarge-coco",
-      "name": "Dfine Xlarge Coco",
-      "huggingFaceId": "ustc-community/dfine-xlarge-coco",
-      "description": "Dfine Xlarge Coco model for object detection",
-      "sizeMB": 240,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-05-05",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "ustc-community_dfine-xlarge-obj2coco",
-      "name": "Dfine Xlarge Obj2coco",
-      "huggingFaceId": "ustc-community/dfine-xlarge-obj2coco",
-      "description": "Dfine Xlarge Obj2coco model for object detection",
-      "sizeMB": 240,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-05-05",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "ustc-community_dfine-large-coco",
-      "name": "Dfine Large Coco",
-      "huggingFaceId": "ustc-community/dfine-large-coco",
-      "description": "Dfine Large Coco model for object detection",
-      "sizeMB": 120,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-05-05",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "roboflow_rf-detr-large",
-      "name": "Rf Detr Large",
-      "huggingFaceId": "Roboflow/rf-detr-large",
-      "description": "Rf Detr Large model for object detection",
-      "sizeMB": 130,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2026-05-20",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "ustc-community_dfine-large-obj2coco-e25",
-      "name": "Dfine Large Obj2coco E25",
-      "huggingFaceId": "ustc-community/dfine-large-obj2coco-e25",
-      "description": "Dfine Large Obj2coco E25 model for object detection",
-      "sizeMB": 120,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-05-05",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
         }
       ]
     },
@@ -446,7 +209,6 @@
       "description": "Table Transformer Detection model for object detection",
       "sizeMB": 110,
       "accuracy": null,
-      "specialization": "task:tables",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -456,13 +218,14 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "computer_vision",
           "subcategory": "object_detection"
         }
-      ]
+      ],
+      "lastUpdated": "2023-09-06",
+      "specialization": "task:tables"
     },
     {
       "id": "microsoft_table-transformer-structure-recognition",
@@ -471,7 +234,6 @@
       "description": "Table Transformer Structure Recognition model for object detection",
       "sizeMB": 110,
       "accuracy": null,
-      "specialization": "task:tables",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -481,96 +243,14 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "computer_vision",
           "subcategory": "object_detection"
         }
-      ]
-    },
-    {
-      "id": "onnx-community_rfdetr_large-onnx",
-      "name": "Rfdetr Large ONNX",
-      "huggingFaceId": "onnx-community/rfdetr_large-ONNX",
-      "description": "Rfdetr Large ONNX model for object detection",
-      "sizeMB": 464,
-      "accuracy": null,
-      "deploymentOptions": [
-        "browser",
-        "edge",
-        "cloud",
-        "server"
       ],
-      "frameworks": [
-        "Transformers.js",
-        "ONNX"
-      ],
-      "lastUpdated": "2025-03-29",
-      "runtime": {
-        "browser": {
-          "framework": "transformers.js",
-          "backend": [
-            "wasm",
-            "webgpu"
-          ],
-          "tested": true
-        }
-      },
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "facebook_detr-resnet-50",
-      "name": "Detr Resnet 50",
-      "huggingFaceId": "facebook/detr-resnet-50",
-      "description": "Detr Resnet 50 model for object detection",
-      "sizeMB": 159,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "ustc-community_dfine-xlarge-obj365",
-      "name": "Dfine Xlarge Obj365",
-      "huggingFaceId": "ustc-community/dfine-xlarge-obj365",
-      "description": "Dfine Xlarge Obj365 model for object detection",
-      "sizeMB": 242,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-11-13",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
+      "lastUpdated": "2023-09-06",
+      "specialization": "task:tables"
     },
     {
       "id": "omlab_vlm-fo1_qwen2.5-vl-3b-v01",
@@ -586,29 +266,6 @@
         "PyTorch"
       ],
       "lastUpdated": "2025-11-28",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
-      "id": "mradermacher_polaris-vga-4b-post1.0e-i1-gguf",
-      "name": "Polaris VGA 4B Post1.0e I1 GGUF",
-      "huggingFaceId": "mradermacher/Polaris-VGA-4B-Post1.0e-i1-GGUF",
-      "description": "Polaris VGA 4B Post1.0e I1 GGUF model for object detection",
-      "sizeMB": 3304,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2026-03-27",
       "tasks": [
         {
           "category": "computer_vision",
@@ -639,30 +296,6 @@
       ]
     },
     {
-      "id": "onnx-community_yolov10b",
-      "name": "Yolov10b",
-      "huggingFaceId": "onnx-community/yolov10b",
-      "description": "Yolov10b model for object detection",
-      "sizeMB": 73,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "Transformers.js",
-        "ONNX"
-      ],
-      "lastUpdated": "2024-05-30",
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "object_detection"
-        }
-      ]
-    },
-    {
       "id": "mradermacher_polaris-vga-27b-post1.0e-i1-gguf",
       "name": "Polaris VGA 27B Post1.0e I1 GGUF",
       "huggingFaceId": "mradermacher/Polaris-VGA-27B-Post1.0e-i1-GGUF",
@@ -685,172 +318,12 @@
       ]
     },
     {
-      "id": "distilbert_base",
-      "name": "DistilBERT Base",
-      "huggingFaceId": "distilbert/distilbert-base-uncased",
-      "description": "Lightweight BERT variant with 97% performance, 60% size",
-      "sizeMB": 256,
-      "accuracy": null,
-      "deploymentOptions": [
-        "browser",
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "ONNX"
-      ],
-      "lastUpdated": "2023-05-20",
-      "runtime": {
-        "browser": {
-          "framework": "onnx-runtime-web",
-          "backend": [
-            "wasm",
-            "webgpu"
-          ],
-          "tested": false
-        }
-      },
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        }
-      ],
-      "browserModelId": "Xenova/distilbert-base-uncased"
-    },
-    {
-      "id": "albert_base_v2",
-      "name": "ALBERT Base v2",
-      "huggingFaceId": "albert/albert-base-v2",
-      "description": "Parameter-efficient transformer with factorized embeddings",
-      "sizeMB": 45,
-      "accuracy": null,
-      "deploymentOptions": [
-        "browser",
-        "mobile",
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "Transformers.js"
-      ],
-      "lastUpdated": "2023-04-12",
-      "runtime": {
-        "browser": {
-          "framework": "transformers.js",
-          "backend": [
-            "wasm"
-          ],
-          "tested": false
-        }
-      },
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        }
-      ],
-      "browserModelId": "Xenova/albert-base-v2"
-    },
-    {
-      "id": "facebookai_roberta-large-mnli",
-      "name": "Roberta Large Mnli",
-      "huggingFaceId": "FacebookAI/roberta-large-mnli",
-      "description": "Roberta Large Mnli model for text classification",
-      "sizeMB": 1360,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2024-02-19",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "sentiment_analysis"
-        }
-      ]
-    },
-    {
-      "id": "harsha901_tinybert-imdb-sentiment-analysis-model",
-      "name": "Tinybert Imdb Sentiment Analysis Model",
-      "huggingFaceId": "Harsha901/tinybert-imdb-sentiment-analysis-model",
-      "description": "Tinybert Imdb Sentiment Analysis Model model for text classification",
-      "sizeMB": 55,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "Transformers.js"
-      ],
-      "lastUpdated": "2025-12-18",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "sentiment_analysis"
-        }
-      ]
-    },
-    {
-      "id": "mrm8488_bert-tiny-finetuned-sms-spam-detection",
-      "name": "Bert Tiny Finetuned Sms Spam Detection",
-      "huggingFaceId": "mrm8488/bert-tiny-finetuned-sms-spam-detection",
-      "description": "Bert Tiny Finetuned Sms Spam Detection model for text classification",
-      "sizeMB": 17,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "Transformers.js"
-      ],
-      "lastUpdated": "2023-03-16",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "sentiment_analysis"
-        }
-      ]
-    },
-    {
       "id": "cardiffnlp_twitter-roberta-base-sentiment-latest",
       "name": "Twitter Roberta Base Sentiment Latest",
       "huggingFaceId": "cardiffnlp/twitter-roberta-base-sentiment-latest",
       "description": "Twitter Roberta Base Sentiment Latest model for text classification",
       "sizeMB": 478,
       "accuracy": null,
-      "specialization": "domain:social-media",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -860,7 +333,6 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "natural_language_processing",
@@ -870,82 +342,9 @@
           "category": "natural_language_processing",
           "subcategory": "sentiment_analysis"
         }
-      ]
-    },
-    {
-      "id": "bert_base_uncased",
-      "name": "BERT Base Uncased",
-      "huggingFaceId": "google-bert/bert-base-uncased",
-      "description": "Original BERT model for general text understanding",
-      "sizeMB": 420,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
       ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-03-15",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        }
-      ]
-    },
-    {
-      "id": "roberta_base",
-      "name": "RoBERTa Base",
-      "huggingFaceId": "FacebookAI/roberta-base",
-      "description": "Robustly optimized BERT with improved training",
-      "sizeMB": 476,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-06-08",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        }
-      ]
-    },
-    {
-      "id": "microsoft_deberta-xlarge-mnli",
-      "name": "Deberta Xlarge Mnli",
-      "huggingFaceId": "microsoft/deberta-xlarge-mnli",
-      "description": "Deberta Xlarge Mnli model for text classification",
-      "sizeMB": 2899,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-12-18",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "sentiment_analysis"
-        }
-      ]
+      "lastUpdated": "2025-08-04",
+      "specialization": "domain:social-media"
     },
     {
       "id": "xuhui_toxdect-roberta-large",
@@ -972,56 +371,6 @@
         {
           "category": "natural_language_processing",
           "subcategory": "sentiment_analysis"
-        }
-      ]
-    },
-    {
-      "id": "microsoft_deberta-large-mnli",
-      "name": "Deberta Large Mnli",
-      "huggingFaceId": "microsoft/deberta-large-mnli",
-      "description": "Deberta Large Mnli model for text classification",
-      "sizeMB": 1553,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "sentiment_analysis"
-        }
-      ]
-    },
-    {
-      "id": "bert_large_uncased",
-      "name": "BERT Large Uncased",
-      "huggingFaceId": "google-bert/bert-large-uncased",
-      "description": "Large BERT model for highest accuracy requirements",
-      "sizeMB": 1283,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-03-15",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_classification"
         }
       ]
     },
@@ -1130,37 +479,12 @@
       ]
     },
     {
-      "id": "guardrailsai_prompt-saturation-attack-detector",
-      "name": "Prompt Saturation Attack Detector",
-      "huggingFaceId": "GuardrailsAI/prompt-saturation-attack-detector",
-      "description": "Prompt Saturation Attack Detector model for text classification",
-      "sizeMB": 17,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2024-11-14",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "sentiment_analysis"
-        }
-      ]
-    },
-    {
       "id": "prosusai_finbert",
       "name": "Finbert",
       "huggingFaceId": "ProsusAI/finbert",
       "description": "Finbert model for text classification",
       "sizeMB": 418,
       "accuracy": null,
-      "specialization": "domain:finance",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -1170,13 +494,18 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "natural_language_processing",
           "subcategory": "sentiment_analysis"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
         }
-      ]
+      ],
+      "lastUpdated": "2026-10-12",
+      "specialization": "domain:finance"
     },
     {
       "id": "pysentimiento_robertuito-sentiment-analysis",
@@ -1185,7 +514,6 @@
       "description": "Robertuito Sentiment Analysis model for text classification",
       "sizeMB": 415,
       "accuracy": null,
-      "specialization": "language:spanish",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -1194,13 +522,18 @@
       "frameworks": [
         "PyTorch"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "natural_language_processing",
           "subcategory": "sentiment_analysis"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
         }
-      ]
+      ],
+      "lastUpdated": "2024-07-08",
+      "specialization": "language:spanish"
     },
     {
       "id": "jinaai_jina-reranker-m0",
@@ -1225,29 +558,6 @@
       ]
     },
     {
-      "id": "tinyllama_tinyllama-1.1b-chat-v1.0",
-      "name": "TinyLlama 1.1B Chat V1.0",
-      "huggingFaceId": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-      "description": "TinyLlama 1.1B Chat V1.0 model for text generation",
-      "sizeMB": 2098,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
-    },
-    {
       "id": "xenova_llama2.c-stories15m",
       "name": "Llama2.C Stories15M",
       "huggingFaceId": "Xenova/llama2.c-stories15M",
@@ -1265,6 +575,16 @@
         "Transformers.js",
         "ONNX"
       ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
       "lastUpdated": "2025-07-26",
       "runtime": {
         "browser": {
@@ -1274,111 +594,7 @@
           ],
           "tested": false
         }
-      },
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
-    },
-    {
-      "id": "deepreinforce-ai_ornith-1.0-9b",
-      "name": "Ornith 1.0 9B",
-      "huggingFaceId": "ornith-ai/Ornith-1.0-9B",
-      "description": "Ornith 1.0 9B model for text generation",
-      "sizeMB": 17948,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2026-06-25",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "ornith-ai_ornith-1.0-35b",
-      "name": "Ornith 1.0 35B",
-      "huggingFaceId": "ornith-ai/Ornith-1.0-35B",
-      "description": "Ornith 1.0 35B model for text generation",
-      "sizeMB": 66966,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2026-06-25",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
-    },
-    {
-      "id": "openai-community_gpt2-large",
-      "name": "Gpt2 Large",
-      "huggingFaceId": "openai-community/gpt2-large",
-      "description": "Gpt2 Large model for text generation",
-      "sizeMB": 3097,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2024-02-19",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "gpt2_medium",
-      "name": "GPT-2 Medium",
-      "huggingFaceId": "openai-community/gpt2-medium",
-      "description": "Medium-sized GPT-2 for better text generation quality",
-      "sizeMB": 1450,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-02-10",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
+      }
     },
     {
       "id": "openai-community_gpt2",
@@ -1393,9 +609,10 @@
       ],
       "frameworks": [
         "PyTorch",
-        "TensorFlow"
+        "TensorFlow",
+        "ONNX",
+        "Transformers.js"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "natural_language_processing",
@@ -1405,53 +622,8 @@
           "category": "natural_language_processing",
           "subcategory": "code_assistant"
         }
-      ]
-    },
-    {
-      "id": "google_gemma-3-1b-it",
-      "name": "Gemma 3 1b It",
-      "huggingFaceId": "google/gemma-3-1b-it",
-      "description": "Gemma 3 1b It model for text generation",
-      "sizeMB": 1907,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
       ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
-    },
-    {
-      "id": "qwen_qwen3-0.6b",
-      "name": "Qwen3 0.6B",
-      "huggingFaceId": "Qwen/Qwen3-0.6B",
-      "description": "Qwen3 0.6B model for text generation",
-      "sizeMB": 1434,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
+      "lastUpdated": "2024-02-19"
     },
     {
       "id": "h2oai_h2ovl-mississippi-2b",
@@ -1498,49 +670,6 @@
       ]
     },
     {
-      "id": "openbmb_minicpm5-2b",
-      "name": "MiniCPM5 2B",
-      "huggingFaceId": "openbmb/MiniCPM5-2B",
-      "description": "MiniCPM5 2B model for text generation",
-      "sizeMB": 4800,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2026-09-29",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
-    },
-    {
-      "id": "prism-ml_ternary-bonsai-27b-mlx-2bit",
-      "name": "Ternary Bonsai 27B Mlx 2bit",
-      "huggingFaceId": "prism-ml/Ternary-Bonsai-27B-mlx-2bit",
-      "description": "Ternary Bonsai 27B Mlx 2bit model for text generation",
-      "sizeMB": 8097,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2026-07-14",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        }
-      ]
-    },
-    {
       "id": "openai_gpt-oss-20b",
       "name": "Gpt Oss 20b",
       "huggingFaceId": "openai/gpt-oss-20b",
@@ -1554,7 +683,6 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-08-26",
       "tasks": [
         {
           "category": "natural_language_processing",
@@ -1564,109 +692,8 @@
           "category": "natural_language_processing",
           "subcategory": "code_assistant"
         }
-      ]
-    },
-    {
-      "id": "casperhansen_mistral-nemo-instruct-2407-awq",
-      "name": "Mistral Nemo Instruct 2407 Awq",
-      "huggingFaceId": "casperhansen/mistral-nemo-instruct-2407-awq",
-      "description": "Mistral Nemo Instruct 2407 Awq model for text generation",
-      "sizeMB": 7964,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
       ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2024-09-27",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "nvidia_gemma-4-26b-a4b-nvfp4",
-      "name": "Gemma 4 26B A4B NVFP4",
-      "huggingFaceId": "nvidia/Gemma-4-26B-A4B-NVFP4",
-      "description": "Gemma 4 26B A4B NVFP4 model for text generation",
-      "sizeMB": 17918,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2026-05-11",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "nvidia_diffusiongemma-26b-a4b-it-nvfp4",
-      "name": "Diffusiongemma 26B A4B It NVFP4",
-      "huggingFaceId": "nvidia/diffusiongemma-26B-A4B-it-NVFP4",
-      "description": "Diffusiongemma 26B A4B It NVFP4 model for text generation",
-      "sizeMB": 17952,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2026-07-04",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "bullpoint_qwen3-coder-next-awq-4bit",
-      "name": "Qwen3 Coder Next AWQ 4bit",
-      "huggingFaceId": "bullpoint/Qwen3-Coder-Next-AWQ-4bit",
-      "description": "Qwen3 Coder Next AWQ 4bit model for text generation",
-      "sizeMB": 46010,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2026-02-03",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "text_generation"
-        },
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
+      "lastUpdated": "2025-08-26"
     },
     {
       "id": "bigcode_starcoder2-3b",
@@ -1732,184 +759,6 @@
         "Transformers"
       ],
       "lastUpdated": "2025-12-18",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "qwen_qwen2.5-7b-instruct",
-      "name": "Qwen2.5 7B Instruct",
-      "huggingFaceId": "Qwen/Qwen2.5-7B-Instruct",
-      "description": "Qwen2.5 7B Instruct model for text generation",
-      "sizeMB": 14526,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-11-27",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "google_gemma-3-270m",
-      "name": "Gemma 3 270m",
-      "huggingFaceId": "google/gemma-3-270m",
-      "description": "Gemma 3 270m model for text generation",
-      "sizeMB": 511,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-08-14",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "google_t5gemma-s-s-prefixlm",
-      "name": "T5gemma S S Prefixlm",
-      "huggingFaceId": "google/t5gemma-s-s-prefixlm",
-      "description": "T5gemma S S Prefixlm model for text generation",
-      "sizeMB": 596,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-07-09",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "qwen_qwen2.5-coder-3b-instruct",
-      "name": "Qwen2.5 Coder 3B Instruct",
-      "huggingFaceId": "Qwen/Qwen2.5-Coder-3B-Instruct",
-      "description": "Balanced code generation model with good accuracy",
-      "sizeMB": 5886,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "Transformers"
-      ],
-      "lastUpdated": "2025-11-19",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "deepseek-ai_deepseek-coder-6.7b-instruct",
-      "name": "DeepSeek Coder 6.7B Instruct",
-      "huggingFaceId": "deepseek-ai/deepseek-coder-6.7b-instruct",
-      "description": "Mid-size code model for complex code tasks",
-      "sizeMB": 12857,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "Transformers"
-      ],
-      "lastUpdated": "2025-11-19",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "qwen_qwen2.5-coder-7b-instruct",
-      "name": "Qwen2.5 Coder 7B Instruct",
-      "huggingFaceId": "Qwen/Qwen2.5-Coder-7B-Instruct",
-      "description": "High-accuracy code generation for complex programming tasks",
-      "sizeMB": 14526,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "Transformers"
-      ],
-      "lastUpdated": "2025-11-19",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "bigcode_starcoder2-7b",
-      "name": "StarCoder2 7B",
-      "huggingFaceId": "bigcode/starcoder2-7b",
-      "description": "Large code generation model with strong benchmark performance",
-      "sizeMB": 13683,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "Transformers"
-      ],
-      "lastUpdated": "2025-11-19",
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "code_assistant"
-        }
-      ]
-    },
-    {
-      "id": "codellama_codellama-7b-instruct-hf",
-      "name": "CodeLlama 7B Instruct",
-      "huggingFaceId": "codellama/CodeLlama-7b-Instruct-hf",
-      "description": "Meta's code-specialized Llama model for code generation",
-      "sizeMB": 12853,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "Transformers"
-      ],
-      "lastUpdated": "2025-11-19",
       "tasks": [
         {
           "category": "natural_language_processing",
@@ -2295,76 +1144,6 @@
       ]
     },
     {
-      "id": "wav2vec2_base_960h",
-      "name": "Wav2Vec2 Base",
-      "huggingFaceId": "facebook/wav2vec2-base-960h",
-      "description": "Efficient speech recognition for English",
-      "sizeMB": 360,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-09-12",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
-      "id": "kresnik_wav2vec2-large-xlsr-korean",
-      "name": "Wav2vec2 Large Xlsr Korean",
-      "huggingFaceId": "kresnik/wav2vec2-large-xlsr-korean",
-      "description": "Wav2vec2 Large Xlsr Korean model for automatic speech recognition",
-      "sizeMB": 1208,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-07-03",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
-      "id": "stefan-it_wav2vec2-large-xlsr-53-basque",
-      "name": "Wav2vec2 Large Xlsr 53 Basque",
-      "huggingFaceId": "stefan-it/wav2vec2-large-xlsr-53-basque",
-      "description": "Wav2vec2 Large Xlsr 53 Basque model for automatic speech recognition",
-      "sizeMB": 1203,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2024-11-09",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
       "id": "openai_whisper-tiny",
       "name": "Whisper Tiny",
       "huggingFaceId": "openai/whisper-tiny",
@@ -2380,7 +1159,13 @@
       "frameworks": [
         "PyTorch",
         "TensorFlow",
-        "Transformers.js"
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
       ],
       "lastUpdated": "2024-02-29",
       "runtime": {
@@ -2392,12 +1177,6 @@
           "tested": false
         }
       },
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ],
       "browserModelId": "Xenova/whisper-tiny"
     },
     {
@@ -2407,7 +1186,6 @@
       "description": "Speaker Diarization 3.1 model for automatic speech recognition",
       "sizeMB": 200,
       "accuracy": null,
-      "specialization": "task:speaker-diarization",
       "deploymentOptions": [
         "edge",
         "cloud",
@@ -2416,13 +1194,14 @@
       "frameworks": [
         "PyTorch"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "speech_processing",
           "subcategory": "speech_recognition"
         }
-      ]
+      ],
+      "lastUpdated": "2024-05-10",
+      "specialization": "task:speaker-diarization"
     },
     {
       "id": "pyannote_voice-activity-detection",
@@ -2449,59 +1228,12 @@
       ]
     },
     {
-      "id": "wav2vec2_large_960h",
-      "name": "Wav2Vec2 Large",
-      "huggingFaceId": "facebook/wav2vec2-large-960h",
-      "description": "High-accuracy speech recognition for English",
-      "sizeMB": 1204,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2023-09-12",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
-      "id": "kingabzpro_wav2vec2-large-xls-r-300m-urdu",
-      "name": "Wav2vec2 Large Xls R 300m Urdu",
-      "huggingFaceId": "kingabzpro/wav2vec2-large-xls-r-300m-Urdu",
-      "description": "Wav2vec2 Large Xls R 300m Urdu model for automatic speech recognition",
-      "sizeMB": 1204,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-11-24",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
       "id": "jonatasgrosman_wav2vec2-large-xlsr-53-russian",
       "name": "Wav2vec2 Large Xlsr 53 Russian",
       "huggingFaceId": "jonatasgrosman/wav2vec2-large-xlsr-53-russian",
       "description": "Wav2vec2 Large Xlsr 53 Russian model for automatic speech recognition",
       "sizeMB": 1204,
       "accuracy": null,
-      "specialization": "language:russian",
       "deploymentOptions": [
         "cloud",
         "server"
@@ -2510,13 +1242,14 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "speech_processing",
           "subcategory": "speech_recognition"
         }
-      ]
+      ],
+      "lastUpdated": "2022-12-14",
+      "specialization": "language:russian"
     },
     {
       "id": "jonatasgrosman_wav2vec2-large-xlsr-53-portuguese",
@@ -2525,7 +1258,6 @@
       "description": "Wav2vec2 Large Xlsr 53 Portuguese model for automatic speech recognition",
       "sizeMB": 1204,
       "accuracy": null,
-      "specialization": "language:portuguese",
       "deploymentOptions": [
         "cloud",
         "server"
@@ -2534,13 +1266,14 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "speech_processing",
           "subcategory": "speech_recognition"
         }
-      ]
+      ],
+      "lastUpdated": "2022-12-14",
+      "specialization": "language:portuguese"
     },
     {
       "id": "jonatasgrosman_wav2vec2-large-xlsr-53-dutch",
@@ -2549,7 +1282,6 @@
       "description": "Wav2vec2 Large Xlsr 53 Dutch model for automatic speech recognition",
       "sizeMB": 1204,
       "accuracy": null,
-      "specialization": "language:dutch",
       "deploymentOptions": [
         "cloud",
         "server"
@@ -2558,143 +1290,14 @@
         "PyTorch",
         "TensorFlow"
       ],
-      "lastUpdated": "2025-10-12",
       "tasks": [
         {
           "category": "speech_processing",
           "subcategory": "speech_recognition"
         }
-      ]
-    },
-    {
-      "id": "openai_whisper-large-v3-turbo",
-      "name": "Whisper Large V3 Turbo",
-      "huggingFaceId": "openai/whisper-large-v3-turbo",
-      "description": "Whisper Large V3 Turbo model for automatic speech recognition",
-      "sizeMB": 1543,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
       ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
-      "id": "openai_whisper-large-v3",
-      "name": "Whisper Large V3",
-      "huggingFaceId": "openai/whisper-large-v3",
-      "description": "Whisper Large V3 model for automatic speech recognition",
-      "sizeMB": 8832,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "speech_recognition"
-        }
-      ]
-    },
-    {
-      "id": "suno_bark-small",
-      "name": "Bark Small",
-      "huggingFaceId": "suno/bark-small",
-      "description": "Bark Small model for text to speech",
-      "sizeMB": 1599,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "Transformers.js"
-      ],
-      "lastUpdated": "2025-11-13",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
-    },
-    {
-      "id": "facebook_mms-tts-fin",
-      "name": "Mms Tts Fin",
-      "huggingFaceId": "facebook/mms-tts-fin",
-      "description": "Mms Tts Fin model for text to speech",
-      "sizeMB": 138,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "Transformers.js"
-      ],
-      "lastUpdated": "2023-09-01",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
-    },
-    {
-      "id": "facebook_mms-tts-eng",
-      "name": "Mms Tts Eng",
-      "huggingFaceId": "facebook/mms-tts-eng",
-      "description": "Mms Tts Eng model for text to speech",
-      "sizeMB": 138,
-      "accuracy": null,
-      "deploymentOptions": [
-        "browser",
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "Transformers.js"
-      ],
-      "lastUpdated": "2023-09-06",
-      "runtime": {
-        "browser": {
-          "framework": "transformers.js",
-          "backend": [
-            "wasm"
-          ],
-          "tested": false
-        }
-      },
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ],
-      "browserModelId": "Xenova/mms-tts-eng"
+      "lastUpdated": "2022-12-14",
+      "specialization": "language:dutch"
     },
     {
       "id": "remsky_kokoro-inno-clone-tuner",
@@ -2704,64 +1307,32 @@
       "sizeMB": 23,
       "accuracy": null,
       "deploymentOptions": [
+        "browser",
+        "mobile",
         "edge",
         "cloud",
         "server"
       ],
       "frameworks": [
-        "PyTorch"
+        "ONNX",
+        "Transformers.js"
       ],
-      "lastUpdated": "2026-09-12",
       "tasks": [
         {
           "category": "speech_processing",
           "subcategory": "text_to_speech"
         }
-      ]
-    },
-    {
-      "id": "coqui_xtts-v2",
-      "name": "XTTS V2",
-      "huggingFaceId": "coqui/XTTS-v2",
-      "description": "XTTS V2 model for text to speech",
-      "sizeMB": 1990,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
       ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-12-18",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
+      "lastUpdated": "2026-11-11",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
         }
-      ]
-    },
-    {
-      "id": "parler-tts_parler-tts-large-v1",
-      "name": "Parler Tts Large V1",
-      "huggingFaceId": "parler-tts/parler-tts-large-v1",
-      "description": "Parler Tts Large V1 model for text to speech",
-      "sizeMB": 8900,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-12-18",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
+      }
     },
     {
       "id": "speecht5_tts",
@@ -2778,71 +1349,6 @@
         "PyTorch"
       ],
       "lastUpdated": "2023-10-05",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
-    },
-    {
-      "id": "hexgrad_kokoro-82m",
-      "name": "Kokoro 82M",
-      "huggingFaceId": "hexgrad/Kokoro-82M",
-      "description": "Kokoro 82M model for text to speech",
-      "sizeMB": 339,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
-    },
-    {
-      "id": "resembleai_chatterbox",
-      "name": "Chatterbox",
-      "huggingFaceId": "ResembleAI/chatterbox",
-      "description": "Chatterbox model for text to speech",
-      "sizeMB": 10185,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-10-12",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
-    },
-    {
-      "id": "aoi-ot_vibevoice-large",
-      "name": "VibeVoice Large",
-      "huggingFaceId": "aoi-ot/VibeVoice-Large",
-      "description": "VibeVoice Large model for text to speech",
-      "sizeMB": 17821,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-09-25",
       "tasks": [
         {
           "category": "speech_processing",
@@ -2872,28 +1378,6 @@
       ]
     },
     {
-      "id": "humeai_tada-1b",
-      "name": "Tada 1b",
-      "huggingFaceId": "HumeAI/tada-1b",
-      "description": "Tada 1b model for text to speech",
-      "sizeMB": 3741,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2026-03-17",
-      "tasks": [
-        {
-          "category": "speech_processing",
-          "subcategory": "text_to_speech"
-        }
-      ]
-    },
-    {
       "id": "openbmb_voxcpm2",
       "name": "VoxCPM2",
       "huggingFaceId": "openbmb/VoxCPM2",
@@ -2906,225 +1390,19 @@
       "frameworks": [
         "PyTorch"
       ],
-      "lastUpdated": "2026-04-16",
       "tasks": [
         {
           "category": "speech_processing",
           "subcategory": "text_to_speech"
         }
-      ]
+      ],
+      "lastUpdated": "2026-11-09"
     },
     {
-      "id": "autonlab_moment-1-large",
-      "name": "MOMENT 1 Large",
-      "huggingFaceId": "AutonLab/MOMENT-1-large",
-      "description": "MOMENT 1 Large model for time series forecasting",
-      "sizeMB": 1321,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-03-26",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "ibm-granite_granite-timeseries-ttm-r1",
-      "name": "Granite Timeseries Ttm R1",
-      "huggingFaceId": "ibm-granite/granite-timeseries-ttm-r1",
-      "description": "Granite Timeseries Ttm R1 model for time series forecasting",
-      "sizeMB": 3,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-01-30",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "amazon_chronos-bolt-tiny",
-      "name": "Chronos Bolt Tiny",
-      "huggingFaceId": "amazon/chronos-bolt-tiny",
-      "description": "Chronos Bolt Tiny model for time series forecasting",
-      "sizeMB": 33,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-11-21",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "amazon_chronos-t5-tiny",
-      "name": "Chronos T5 Tiny",
-      "huggingFaceId": "amazon/chronos-t5-tiny",
-      "description": "Chronos T5 Tiny model for time series forecasting",
-      "sizeMB": 32,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-11-21",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "autogluon_chronos-bolt-tiny",
-      "name": "Chronos Bolt Tiny",
-      "huggingFaceId": "autogluon/chronos-bolt-tiny",
-      "description": "Chronos Bolt Tiny model for time series forecasting",
-      "sizeMB": 33,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-10-30",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "autogluon_chronos-t5-large",
-      "name": "Chronos T5 Large",
-      "huggingFaceId": "autogluon/chronos-t5-large",
-      "description": "Chronos T5 Large model for time series forecasting",
-      "sizeMB": 2705,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-10-30",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "amazon_chronos-t5-large",
-      "name": "Chronos T5 Large",
-      "huggingFaceId": "amazon/chronos-t5-large",
-      "description": "Chronos T5 Large model for time series forecasting",
-      "sizeMB": 2705,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch"
-      ],
-      "lastUpdated": "2025-12-18",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "salesforce_moirai-1.0-r-large",
-      "name": "Moirai 1.0 R Large",
-      "huggingFaceId": "Salesforce/moirai-1.0-R-large",
-      "description": "Moirai 1.0 R Large model for time series forecasting",
-      "sizeMB": 1186,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-01-21",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "salesforce_moirai-1.1-r-large",
-      "name": "Moirai 1.1 R Large",
-      "huggingFaceId": "Salesforce/moirai-1.1-R-large",
-      "description": "Moirai 1.1 R Large model for time series forecasting",
-      "sizeMB": 1186,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "lastUpdated": "2025-01-21",
-      "tasks": [
-        {
-          "category": "time_series",
-          "subcategory": "forecasting"
-        }
-      ]
-    },
-    {
-      "id": "chronos_t5_base",
+      "id": "amazon_chronos-t5-base",
       "name": "Chronos T5 Base",
       "huggingFaceId": "amazon/chronos-t5-base",
-      "description": "High-accuracy time series forecasting",
+      "description": "Chronos T5 Base model for time series forecasting",
       "sizeMB": 768,
       "accuracy": null,
       "deploymentOptions": [
@@ -3134,13 +1412,13 @@
       "frameworks": [
         "PyTorch"
       ],
-      "lastUpdated": "2024-01-20",
       "tasks": [
         {
           "category": "time_series",
           "subcategory": "forecasting"
         }
-      ]
+      ],
+      "lastUpdated": "2026-12-17"
     },
     {
       "id": "datadog_toto-2.0-2.5b",
@@ -3267,30 +1545,6 @@
       "lastUpdated": "2024-02-14"
     },
     {
-      "id": "helsinki-nlp_opus-mt-zh-en",
-      "name": "Opus Mt Zh En",
-      "huggingFaceId": "Helsinki-NLP/opus-mt-zh-en",
-      "description": "Opus Mt Zh En model for translation",
-      "sizeMB": 298,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "translation"
-        }
-      ],
-      "lastUpdated": "2023-08-16"
-    },
-    {
       "id": "helsinki-nlp_opus-mt-en-ru",
       "name": "Opus Mt En Ru",
       "huggingFaceId": "Helsinki-NLP/opus-mt-en-ru",
@@ -3335,30 +1589,6 @@
         }
       ],
       "lastUpdated": "2023-02-11"
-    },
-    {
-      "id": "helsinki-nlp_opus-mt-mul-en",
-      "name": "Opus Mt Mul En",
-      "huggingFaceId": "Helsinki-NLP/opus-mt-mul-en",
-      "description": "Opus Mt Mul En model for translation",
-      "sizeMB": 296,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "translation"
-        }
-      ],
-      "lastUpdated": "2023-08-16"
     },
     {
       "id": "helsinki-nlp_opus-mt-en-az",
@@ -3497,28 +1727,6 @@
       "lastUpdated": "2023-05-14"
     },
     {
-      "id": "philschmid_bart-large-cnn-samsum",
-      "name": "Bart Large Cnn Samsum",
-      "huggingFaceId": "philschmid/bart-large-cnn-samsum",
-      "description": "Bart Large Cnn Samsum model for summarization",
-      "sizeMB": 6201,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "summarization"
-        }
-      ],
-      "lastUpdated": "2022-12-23"
-    },
-    {
       "id": "sshleifer_distilbart-xsum-12-6",
       "name": "Distilbart Xsum 12 6",
       "huggingFaceId": "sshleifer/distilbart-xsum-12-6",
@@ -3622,28 +1830,6 @@
         }
       ],
       "lastUpdated": "2026-10-17"
-    },
-    {
-      "id": "russiannlp_fred-t5-summarizer",
-      "name": "FRED T5 Summarizer",
-      "huggingFaceId": "RussianNLP/FRED-T5-Summarizer",
-      "description": "FRED T5 Summarizer model for summarization",
-      "sizeMB": 6639,
-      "accuracy": null,
-      "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "summarization"
-        }
-      ],
-      "lastUpdated": "2024-04-22"
     },
     {
       "id": "wespeaker_wespeaker-voxceleb-resnet34-lm",
@@ -4002,31 +2188,6 @@
       "lastUpdated": "2023-09-11"
     },
     {
-      "id": "briaai_rmbg-2.0",
-      "name": "RMBG 2.0",
-      "huggingFaceId": "briaai/RMBG-2.0",
-      "description": "RMBG 2.0 model for image segmentation",
-      "sizeMB": 844,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow",
-        "ONNX",
-        "Transformers.js"
-      ],
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "semantic_segmentation"
-        }
-      ],
-      "lastUpdated": "2026-10-21"
-    },
-    {
       "id": "nvidia_segformer-b0-finetuned-ade-512-512",
       "name": "Segformer B0 Finetuned Ade 512 512",
       "huggingFaceId": "nvidia/segformer-b0-finetuned-ade-512-512",
@@ -4121,30 +2282,6 @@
       }
     },
     {
-      "id": "nvidia_segformer-b1-finetuned-ade-512-512",
-      "name": "Segformer B1 Finetuned Ade 512 512",
-      "huggingFaceId": "nvidia/segformer-b1-finetuned-ade-512-512",
-      "description": "Segformer B1 Finetuned Ade 512 512 model for image segmentation",
-      "sizeMB": 52,
-      "accuracy": null,
-      "deploymentOptions": [
-        "edge",
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "PyTorch",
-        "TensorFlow"
-      ],
-      "tasks": [
-        {
-          "category": "computer_vision",
-          "subcategory": "semantic_segmentation"
-        }
-      ],
-      "lastUpdated": "2022-08-06"
-    },
-    {
       "id": "xenova_nllb-200-distilled-600m",
       "name": "Nllb 200 Distilled 600M",
       "huggingFaceId": "Xenova/nllb-200-distilled-600M",
@@ -4174,52 +2311,6 @@
       "sizeMB": 4811,
       "accuracy": null,
       "deploymentOptions": [
-        "server"
-      ],
-      "frameworks": [
-        "Transformers.js",
-        "ONNX"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "translation"
-        }
-      ],
-      "lastUpdated": "2025-07-14"
-    },
-    {
-      "id": "xenova_opus-mt-en-de",
-      "name": "Opus Mt En De",
-      "huggingFaceId": "Xenova/opus-mt-en-de",
-      "description": "Opus Mt En De model for translation",
-      "sizeMB": 808,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "Transformers.js",
-        "ONNX"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "translation"
-        }
-      ],
-      "lastUpdated": "2025-07-14"
-    },
-    {
-      "id": "xenova_opus-mt-de-en",
-      "name": "Opus Mt De En",
-      "huggingFaceId": "Xenova/opus-mt-de-en",
-      "description": "Opus Mt De En model for translation",
-      "sizeMB": 808,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
         "server"
       ],
       "frameworks": [
@@ -4407,29 +2498,6 @@
       "lastUpdated": "2026-09-18"
     },
     {
-      "id": "onnx-community_t5-small-german-onnx",
-      "name": "T5 Small German ONNX",
-      "huggingFaceId": "onnx-community/t5-small-german-ONNX",
-      "description": "T5 Small German ONNX model for summarization",
-      "sizeMB": 788,
-      "accuracy": null,
-      "deploymentOptions": [
-        "cloud",
-        "server"
-      ],
-      "frameworks": [
-        "Transformers.js",
-        "ONNX"
-      ],
-      "tasks": [
-        {
-          "category": "natural_language_processing",
-          "subcategory": "summarization"
-        }
-      ],
-      "lastUpdated": "2026-08-31"
-    },
-    {
       "id": "onnx-community_llama-ai4privacy-multilingual-categorical-anonymiser-openpii-onnx",
       "name": "Llama Ai4privacy Multilingual Categorical Anonymiser Openpii ONNX",
       "huggingFaceId": "onnx-community/llama-ai4privacy-multilingual-categorical-anonymiser-openpii-ONNX",
@@ -4556,6 +2624,2182 @@
           "tested": false
         }
       }
+    },
+    {
+      "id": "chriamue_bird-species-classifier",
+      "name": "Bird Species Classifier",
+      "huggingFaceId": "chriamue/bird-species-classifier",
+      "description": "Bird Species Classifier model for image classification",
+      "sizeMB": 33,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow",
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "image_classification"
+        }
+      ],
+      "lastUpdated": "2026-10-09",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "ultralytics_yolo11",
+      "name": "YOLO11",
+      "huggingFaceId": "Ultralytics/YOLO11",
+      "description": "YOLO11 model for object detection",
+      "sizeMB": 692,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-06-26"
+    },
+    {
+      "id": "ultralytics_yolo26",
+      "name": "YOLO26",
+      "huggingFaceId": "Ultralytics/YOLO26",
+      "description": "YOLO26 model for object detection",
+      "sizeMB": 1134,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-09-06"
+    },
+    {
+      "id": "libreyolo_libreyolo9t",
+      "name": "LibreYOLO9t",
+      "huggingFaceId": "LibreYOLO/LibreYOLO9t",
+      "description": "LibreYOLO9t model for object detection",
+      "sizeMB": 16,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-10-30",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "xenova_yolos-tiny",
+      "name": "Yolos Tiny",
+      "huggingFaceId": "Xenova/yolos-tiny",
+      "description": "Yolos Tiny model for object detection",
+      "sizeMB": 25,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-11-23",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "jameslahm_yoloe",
+      "name": "Yoloe",
+      "huggingFaceId": "jameslahm/yoloe",
+      "description": "Yoloe model for object detection",
+      "sizeMB": 1231,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2025-03-30"
+    },
+    {
+      "id": "allenai_wilddet3d",
+      "name": "WildDet3D",
+      "huggingFaceId": "allenai/WildDet3D",
+      "description": "WildDet3D model for object detection",
+      "sizeMB": 13542,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-06-01"
+    },
+    {
+      "id": "mradermacher_polaris-vga-27b-post1.0e-gguf",
+      "name": "Polaris VGA 27B Post1.0e GGUF",
+      "huggingFaceId": "mradermacher/Polaris-VGA-27B-Post1.0e-GGUF",
+      "description": "Polaris VGA 27B Post1.0e GGUF model for object detection",
+      "sizeMB": 27271,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-10-17"
+    },
+    {
+      "id": "yihong1120_construction-hazard-detection",
+      "name": "Construction Hazard Detection",
+      "huggingFaceId": "yihong1120/Construction-Hazard-Detection",
+      "description": "Construction Hazard Detection model for object detection",
+      "sizeMB": 1377,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "livekit_turn-detector",
+      "name": "Turn Detector",
+      "huggingFaceId": "livekit/turn-detector",
+      "description": "Turn Detector model for text classification",
+      "sizeMB": 513,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow",
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2026-02-11"
+    },
+    {
+      "id": "lxyuan_distilbert-base-multilingual-cased-sentiments-student",
+      "name": "Distilbert Base Multilingual Cased Sentiments Student",
+      "huggingFaceId": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+      "description": "Distilbert Base Multilingual Cased Sentiments Student model for text classification",
+      "sizeMB": 516,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow",
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": "qwen_qwen2.5-math-prm-7b",
+      "name": "Qwen2.5 Math PRM 7B",
+      "huggingFaceId": "Qwen/Qwen2.5-Math-PRM-7B",
+      "description": "Qwen2.5 Math PRM 7B model for text classification",
+      "sizeMB": 14550,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2025-01-17"
+    },
+    {
+      "id": "abhishek085_spark-s1-4b-v6-gguf",
+      "name": "Spark S1 4b V6 GGUF",
+      "huggingFaceId": "abhishek085/spark-s1-4b-v6-GGUF",
+      "description": "Spark S1 4b V6 GGUF model for text classification",
+      "sizeMB": 8034,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2026-10-10"
+    },
+    {
+      "id": "finiteautomata_bertweet-base-sentiment-analysis",
+      "name": "Bertweet Base Sentiment Analysis",
+      "huggingFaceId": "finiteautomata/bertweet-base-sentiment-analysis",
+      "description": "Bertweet Base Sentiment Analysis model for text classification",
+      "sizeMB": 515,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2023-02-17"
+    },
+    {
+      "id": "xenova_ms-marco-minilm-l-6-v2",
+      "name": "Ms Marco MiniLM L 6 V2",
+      "huggingFaceId": "Xenova/ms-marco-MiniLM-L-6-v2",
+      "description": "Ms Marco MiniLM L 6 V2 model for text classification",
+      "sizeMB": 87,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2025-06-30",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "cis-lmu_glotlid",
+      "name": "Glotlid",
+      "huggingFaceId": "cis-lmu/glotlid",
+      "description": "Glotlid model for text classification",
+      "sizeMB": 6161,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
+    },
+    {
+      "id": "tabularisai_multilingual-sentiment-analysis",
+      "name": "Multilingual Sentiment Analysis",
+      "huggingFaceId": "tabularisai/multilingual-sentiment-analysis",
+      "description": "Multilingual Sentiment Analysis model for text classification",
+      "sizeMB": 516,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2026-12-23"
+    },
+    {
+      "id": "baai_bge-reranker-v2.5-gemma2-lightweight",
+      "name": "Bge Reranker V2.5 Gemma2 Lightweight",
+      "huggingFaceId": "BAAI/bge-reranker-v2.5-gemma2-lightweight",
+      "description": "Bge Reranker V2.5 Gemma2 Lightweight model for text classification",
+      "sizeMB": 35255,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2024-09-06"
+    },
+    {
+      "id": "0bserverx_qwen3.8-27b-heretic-abliterated-uncensored-gguf",
+      "name": "Qwen3.8 27B Heretic Abliterated Uncensored GGUF",
+      "huggingFaceId": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "description": "Qwen3.8 27B Heretic Abliterated Uncensored GGUF model for text generation",
+      "sizeMB": 27075,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2026-09-20"
+    },
+    {
+      "id": "facebook_opt-125m",
+      "name": "Opt 125m",
+      "huggingFaceId": "facebook/opt-125m",
+      "description": "Opt 125m model for text generation",
+      "sizeMB": 239,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2023-09-15"
+    },
+    {
+      "id": "qwen_qwen2.5-0.5b-instruct",
+      "name": "Qwen2.5 0.5B Instruct",
+      "huggingFaceId": "Qwen/Qwen2.5-0.5B-Instruct",
+      "description": "Qwen2.5 0.5B Instruct model for text generation",
+      "sizeMB": 942,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        }
+      ],
+      "lastUpdated": "2024-09-25"
+    },
+    {
+      "id": "strata-engine_qwen4-35b-a3b-strata",
+      "name": "Qwen4 35B A3B Strata",
+      "huggingFaceId": "strata-engine/Qwen4-35B-A3B-Strata",
+      "description": "Qwen4 35B A3B Strata model for text generation",
+      "sizeMB": 141,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2026-12-10"
+    },
+    {
+      "id": "nvidia_qwen3.6-35b-a3b-nvfp4",
+      "name": "Qwen3.6 35B A3B NVFP4",
+      "huggingFaceId": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "description": "Qwen3.6 35B A3B NVFP4 model for text generation",
+      "sizeMB": 22339,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2026-08-29"
+    },
+    {
+      "id": "jonathancoletti_qwen3.8-27b-uncensored-gguf",
+      "name": "Qwen3.8 27B Uncensored GGUF",
+      "huggingFaceId": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+      "description": "Qwen3.8 27B Uncensored GGUF model for text generation",
+      "sizeMB": 27701,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2026-08-29"
+    },
+    {
+      "id": "atomicchat_lfm2.5-24b-a2b-uncensored-gguf",
+      "name": "LFM2.5 24B A2B Uncensored GGUF",
+      "huggingFaceId": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+      "description": "LFM2.5 24B A2B Uncensored GGUF model for text generation",
+      "sizeMB": 24547,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2026-10-28"
+    },
+    {
+      "id": "qwen_qwen3-4b-gguf",
+      "name": "Qwen3 4B GGUF",
+      "huggingFaceId": "Qwen/Qwen3-4B-GGUF",
+      "description": "Qwen3 4B GGUF model for text generation",
+      "sizeMB": 4082,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2025-05-21"
+    },
+    {
+      "id": "argmaxinc_whisperkit-coreml",
+      "name": "Whisperkit Coreml",
+      "huggingFaceId": "argmaxinc/whisperkit-coreml",
+      "description": "Whisperkit Coreml model for automatic speech recognition",
+      "sizeMB": 29264,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2026-08-19"
+    },
+    {
+      "id": "handy-computer_cohere-transcribe-2.0-gguf",
+      "name": "Cohere Transcribe 2.0 Gguf",
+      "huggingFaceId": "handy-computer/cohere-transcribe-2.0-gguf",
+      "description": "Cohere Transcribe 2.0 Gguf model for automatic speech recognition",
+      "sizeMB": 4142,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2026-12-07"
+    },
+    {
+      "id": "qwen_qwen3-asr-1.7b",
+      "name": "Qwen3 ASR 1.7B",
+      "huggingFaceId": "Qwen/Qwen3-ASR-1.7B",
+      "description": "Qwen3 ASR 1.7B model for automatic speech recognition",
+      "sizeMB": 4481,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2026-01-30"
+    },
+    {
+      "id": "audio-cpp_audio.cpp-gguf",
+      "name": "Audio.Cpp Gguf",
+      "huggingFaceId": "audio-cpp/audio.cpp-gguf",
+      "description": "Audio.Cpp Gguf model for text to speech",
+      "sizeMB": 1027,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-12-24"
+    },
+    {
+      "id": "onnx-community_kokoro-82m-v1.0-onnx",
+      "name": "Kokoro 82M V1.0 ONNX",
+      "huggingFaceId": "onnx-community/Kokoro-82M-v1.0-ONNX",
+      "description": "Kokoro 82M V1.0 ONNX model for text to speech",
+      "sizeMB": 27,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2025-02-08",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "qwen_qwen3-tts-12hz-1.7b-customvoice",
+      "name": "Qwen3 TTS 12Hz 1.7B CustomVoice",
+      "huggingFaceId": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "description": "Qwen3 TTS 12Hz 1.7B CustomVoice model for text to speech",
+      "sizeMB": 4307,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-01-29"
+    },
+    {
+      "id": "qwen_qwen3-tts-12hz-1.7b-voicedesign",
+      "name": "Qwen3 TTS 12Hz 1.7B VoiceDesign",
+      "huggingFaceId": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "description": "Qwen3 TTS 12Hz 1.7B VoiceDesign model for text to speech",
+      "sizeMB": 4307,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-01-29"
+    },
+    {
+      "id": "jmica_drama-3-gguf",
+      "name": "Drama 3 GGUF",
+      "huggingFaceId": "Jmica/Drama-3-GGUF",
+      "description": "Drama 3 GGUF model for text to speech",
+      "sizeMB": 24447,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-11-05"
+    },
+    {
+      "id": "gradium_phonon-31m-en",
+      "name": "Phonon 31m En",
+      "huggingFaceId": "gradium/phonon-31m-en",
+      "description": "Phonon 31m En model for text to speech",
+      "sizeMB": 98,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-12-22"
+    },
+    {
+      "id": "sknyazev_qwen3-tts-12hz-1.7b-ru-stress-gguf",
+      "name": "Qwen3 Tts 12hz 1.7b Ru Stress Gguf",
+      "huggingFaceId": "sknyazev/qwen3-tts-12hz-1.7b-ru-stress-gguf",
+      "description": "Qwen3 Tts 12hz 1.7b Ru Stress Gguf model for text to speech",
+      "sizeMB": 33,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-09-24",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "kittenml_multimodal.cpp-ggufs",
+      "name": "Multimodal.Cpp Ggufs",
+      "huggingFaceId": "KittenML/multimodal.cpp-ggufs",
+      "description": "Multimodal.Cpp Ggufs model for text to speech",
+      "sizeMB": 76271,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-12-26"
+    },
+    {
+      "id": "fishaudio_drama-3",
+      "name": "Drama 3",
+      "huggingFaceId": "fishaudio/drama-3",
+      "description": "Drama 3 model for text to speech",
+      "sizeMB": 37769,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-12-22"
+    },
+    {
+      "id": "kittenml_kitten-tts-2",
+      "name": "Kitten Tts 2",
+      "huggingFaceId": "KittenML/kitten-tts-2",
+      "description": "Kitten Tts 2 model for text to speech",
+      "sizeMB": 4705,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-10-23"
+    },
+    {
+      "id": "zaakirio_kokoro-ru",
+      "name": "Kokoro Ru",
+      "huggingFaceId": "zaakirio/kokoro-ru",
+      "description": "Kokoro Ru model for text to speech",
+      "sizeMB": 627,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-08-25"
+    },
+    {
+      "id": "funaudiollm_fun-cosyvoice3-0.5b-2512",
+      "name": "Fun CosyVoice3 0.5B 2512",
+      "huggingFaceId": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "description": "Fun CosyVoice3 0.5B 2512 model for text to speech",
+      "sizeMB": 942,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-02-03"
+    },
+    {
+      "id": "software-mansion_kokoro-82m-executorch",
+      "name": "Kokoro 82M ExecuTorch",
+      "huggingFaceId": "software-mansion/Kokoro-82M-ExecuTorch",
+      "description": "Kokoro 82M ExecuTorch model for text to speech",
+      "sizeMB": 639,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-12-10"
+    },
+    {
+      "id": "ggml-org_drama-3-gguf",
+      "name": "Drama 3 GGUF",
+      "huggingFaceId": "ggml-org/drama-3-GGUF",
+      "description": "Drama 3 GGUF model for text to speech",
+      "sizeMB": 66194,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2026-12-27"
+    },
+    {
+      "id": "neoquasar_kronos-tokenizer-base",
+      "name": "Kronos Tokenizer Base",
+      "huggingFaceId": "NeoQuasar/Kronos-Tokenizer-base",
+      "description": "Kronos Tokenizer Base model for time series forecasting",
+      "sizeMB": 15,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2025-09-09"
+    },
+    {
+      "id": "autogluon_chronos-bolt-base",
+      "name": "Chronos Bolt Base",
+      "huggingFaceId": "autogluon/chronos-bolt-base",
+      "description": "Chronos Bolt Base model for time series forecasting",
+      "sizeMB": 783,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
+    },
+    {
+      "id": "ibm-granite_granite-timeseries-ttm-r3",
+      "name": "Granite Timeseries Ttm R3",
+      "huggingFaceId": "ibm-granite/granite-timeseries-ttm-r3",
+      "description": "Granite Timeseries Ttm R3 model for time series forecasting",
+      "sizeMB": 5,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2026-07-02"
+    },
+    {
+      "id": "amazon_chronos-bolt-base",
+      "name": "Chronos Bolt Base",
+      "huggingFaceId": "amazon/chronos-bolt-base",
+      "description": "Chronos Bolt Base model for time series forecasting",
+      "sizeMB": 783,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
+    },
+    {
+      "id": "autogluon_chronos-t5-base",
+      "name": "Chronos T5 Base",
+      "huggingFaceId": "autogluon/chronos-t5-base",
+      "description": "Chronos T5 Base model for time series forecasting",
+      "sizeMB": 768,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2026-12-17"
+    },
+    {
+      "id": "datadog_toto-open-base-1.0",
+      "name": "Toto Open Base 1.0",
+      "huggingFaceId": "Datadog/Toto-Open-Base-1.0",
+      "description": "Toto Open Base 1.0 model for time series forecasting",
+      "sizeMB": 577,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2026-05-14"
+    },
+    {
+      "id": "helsinki-nlp_opus-mt-de-en",
+      "name": "Opus Mt De En",
+      "huggingFaceId": "Helsinki-NLP/opus-mt-de-en",
+      "description": "Opus Mt De En model for translation",
+      "sizeMB": 284,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "translation"
+        }
+      ],
+      "lastUpdated": "2023-08-16"
+    },
+    {
+      "id": "helsinki-nlp_opus-mt-fr-en",
+      "name": "Opus Mt Fr En",
+      "huggingFaceId": "Helsinki-NLP/opus-mt-fr-en",
+      "description": "Opus Mt Fr En model for translation",
+      "sizeMB": 287,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "translation"
+        }
+      ],
+      "lastUpdated": "2025-11-15"
+    },
+    {
+      "id": "tencent_hy-mt3-30b-a3b-gguf",
+      "name": "Hy MT3 30B A3B GGUF",
+      "huggingFaceId": "tencent/Hy-MT3-30B-A3B-GGUF",
+      "description": "Hy MT3 30B A3B GGUF model for translation",
+      "sizeMB": 31273,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "translation"
+        }
+      ],
+      "lastUpdated": "2026-11-27"
+    },
+    {
+      "id": "optimum_t5-small",
+      "name": "T5 Small",
+      "huggingFaceId": "optimum/t5-small",
+      "description": "T5 Small model for translation",
+      "sizeMB": 566,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow",
+        "ONNX",
+        "Transformers.js"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "translation"
+        }
+      ],
+      "lastUpdated": "2023-01-19"
+    },
+    {
+      "id": "pfnet_plamo-3-translate-0.8b-gguf",
+      "name": "Plamo 3 Translate 0.8b GGUF",
+      "huggingFaceId": "pfnet/plamo-3-translate-0.8b-GGUF",
+      "description": "Plamo 3 Translate 0.8b GGUF model for translation",
+      "sizeMB": 547,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "translation"
+        }
+      ],
+      "lastUpdated": "2026-12-09"
+    },
+    {
+      "id": "mradermacher_qwen4-35b-a3b-faithful-i1-gguf",
+      "name": "Qwen4 35B A3B Faithful I1 GGUF",
+      "huggingFaceId": "mradermacher/Qwen4-35B-A3B-Faithful-i1-GGUF",
+      "description": "Qwen4 35B A3B Faithful I1 GGUF model for summarization",
+      "sizeMB": 49336,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "summarization"
+        }
+      ],
+      "lastUpdated": "2026-12-25"
+    },
+    {
+      "id": "mradermacher_gemma-4-31b-it-faithful-i1-gguf",
+      "name": "Gemma 4 31B It Faithful I1 GGUF",
+      "huggingFaceId": "mradermacher/gemma-4-31B-it-faithful-i1-GGUF",
+      "description": "Gemma 4 31B It Faithful I1 GGUF model for summarization",
+      "sizeMB": 24034,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "summarization"
+        }
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "id": "mradermacher_aion-1.0-instruct-2.3b-gguf",
+      "name": "Aion 1.0 Instruct 2.3B GGUF",
+      "huggingFaceId": "mradermacher/Aion-1.0-Instruct-2.3B-GGUF",
+      "description": "Aion 1.0 Instruct 2.3B GGUF model for summarization",
+      "sizeMB": 4374,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "summarization"
+        }
+      ],
+      "lastUpdated": "2026-12-20"
+    },
+    {
+      "id": "mradermacher_noticia-7b-i1-gguf",
+      "name": "NoticIA 7B I1 GGUF",
+      "huggingFaceId": "mradermacher/NoticIA-7B-i1-GGUF",
+      "description": "NoticIA 7B I1 GGUF model for summarization",
+      "sizeMB": 5667,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "summarization"
+        }
+      ],
+      "lastUpdated": "2025-01-02"
+    },
+    {
+      "id": "briaai_rmbg-3.0-comfy",
+      "name": "RMBG 3.0 Comfy",
+      "huggingFaceId": "briaai/RMBG-3.0-Comfy",
+      "description": "RMBG 3.0 Comfy model for image segmentation",
+      "sizeMB": 37128,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "semantic_segmentation"
+        }
+      ],
+      "lastUpdated": "2026-11-18"
+    },
+    {
+      "id": "facebook_mask2former-swin-large-mapillary-vistas-panoptic",
+      "name": "Mask2former Swin Large Mapillary Vistas Panoptic",
+      "huggingFaceId": "facebook/mask2former-swin-large-mapillary-vistas-panoptic",
+      "description": "Mask2former Swin Large Mapillary Vistas Panoptic model for image segmentation",
+      "sizeMB": 826,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "semantic_segmentation"
+        }
+      ],
+      "lastUpdated": "2023-09-07"
+    },
+    {
+      "id": "nvidia_segformer-b0-finetuned-cityscapes-1024-1024",
+      "name": "Segformer B0 Finetuned Cityscapes 1024 1024",
+      "huggingFaceId": "nvidia/segformer-b0-finetuned-cityscapes-1024-1024",
+      "description": "Segformer B0 Finetuned Cityscapes 1024 1024 model for image segmentation",
+      "sizeMB": 14,
+      "accuracy": null,
+      "deploymentOptions": [
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "PyTorch",
+        "TensorFlow"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "semantic_segmentation"
+        }
+      ],
+      "lastUpdated": "2022-08-08"
+    },
+    {
+      "id": "xenova_swin-large-patch4-window7-224",
+      "name": "Swin Large Patch4 Window7 224",
+      "huggingFaceId": "Xenova/swin-large-patch4-window7-224",
+      "description": "Swin Large Patch4 Window7 224 model for image classification",
+      "sizeMB": 758,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "image_classification"
+        }
+      ],
+      "lastUpdated": "2025-06-27"
+    },
+    {
+      "id": "xenova_ms-marco-tinybert-l-2-v2",
+      "name": "Ms Marco TinyBERT L 2 V2",
+      "huggingFaceId": "Xenova/ms-marco-TinyBERT-L-2-v2",
+      "description": "Ms Marco TinyBERT L 2 V2 model for text classification",
+      "sizeMB": 17,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_classification"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "sentiment_analysis"
+        }
+      ],
+      "lastUpdated": "2025-06-30",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "xenova_pythia-14m",
+      "name": "Pythia 14m",
+      "huggingFaceId": "Xenova/pythia-14m",
+      "description": "Pythia 14m model for text generation",
+      "sizeMB": 233,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2025-07-26",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "xenova_llama2.c-stories42m",
+      "name": "Llama2.C Stories42M",
+      "huggingFaceId": "Xenova/llama2.c-stories42M",
+      "description": "Llama2.C Stories42M model for text generation",
+      "sizeMB": 159,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2025-07-26",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "xenova_codegen-350m-nl",
+      "name": "Codegen 350M Nl",
+      "huggingFaceId": "Xenova/codegen-350M-nl",
+      "description": "Codegen 350M Nl model for text generation",
+      "sizeMB": 4109,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2024-10-08"
+    },
+    {
+      "id": "xenova_codegen-350m-multi",
+      "name": "Codegen 350M Multi",
+      "huggingFaceId": "Xenova/codegen-350M-multi",
+      "description": "Codegen 350M Multi model for text generation",
+      "sizeMB": 4109,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2024-10-08"
+    },
+    {
+      "id": "xenova_whisper-medium",
+      "name": "Whisper Medium",
+      "huggingFaceId": "Xenova/whisper-medium",
+      "description": "Whisper Medium model for automatic speech recognition",
+      "sizeMB": 6210,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2025-12-16"
+    },
+    {
+      "id": "xenova_whisper-medium.en",
+      "name": "Whisper Medium.En",
+      "huggingFaceId": "Xenova/whisper-medium.en",
+      "description": "Whisper Medium.En model for automatic speech recognition",
+      "sizeMB": 8155,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2025-12-16"
+    },
+    {
+      "id": "onnx-community_mobilenet_v2_1.0_224",
+      "name": "Mobilenet V2 1.0 224",
+      "huggingFaceId": "onnx-community/mobilenet_v2_1.0_224",
+      "description": "Mobilenet V2 1.0 224 model for image classification",
+      "sizeMB": 13,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "image_classification"
+        }
+      ],
+      "lastUpdated": "2024-10-08",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_dfine_s_coco-onnx",
+      "name": "Dfine S Coco ONNX",
+      "huggingFaceId": "onnx-community/dfine_s_coco-ONNX",
+      "description": "Dfine S Coco ONNX model for object detection",
+      "sizeMB": 40,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "computer_vision",
+          "subcategory": "object_detection"
+        }
+      ],
+      "lastUpdated": "2025-04-30",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_smollm2-135m-instruct-onnx-mha",
+      "name": "SmolLM2 135M Instruct ONNX MHA",
+      "huggingFaceId": "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA",
+      "description": "SmolLM2 135M Instruct ONNX MHA model for text generation",
+      "sizeMB": 516,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2025-03-10"
+    },
+    {
+      "id": "onnx-community_llama-3.2-1b-instruct-onnx",
+      "name": "Llama 3.2 1B Instruct ONNX",
+      "huggingFaceId": "onnx-community/Llama-3.2-1B-Instruct-ONNX",
+      "description": "Llama 3.2 1B Instruct ONNX model for text generation",
+      "sizeMB": 4746,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2026-10-28"
+    },
+    {
+      "id": "onnx-community_smollm2-135m-onnx",
+      "name": "SmolLM2 135M ONNX",
+      "huggingFaceId": "onnx-community/SmolLM2-135M-ONNX",
+      "description": "SmolLM2 135M ONNX model for text generation",
+      "sizeMB": 515,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        },
+        {
+          "category": "natural_language_processing",
+          "subcategory": "code_assistant"
+        }
+      ],
+      "lastUpdated": "2025-09-29"
+    },
+    {
+      "id": "onnx-community_ettin-decoder-150m-onnx",
+      "name": "Ettin Decoder 150m ONNX",
+      "huggingFaceId": "onnx-community/ettin-decoder-150m-ONNX",
+      "description": "Ettin Decoder 150m ONNX model for text generation",
+      "sizeMB": 575,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "text_generation"
+        }
+      ],
+      "lastUpdated": "2025-07-20"
+    },
+    {
+      "id": "onnx-community_whisper-tiny.en",
+      "name": "Whisper Tiny.En",
+      "huggingFaceId": "onnx-community/whisper-tiny.en",
+      "description": "Whisper Tiny.En model for automatic speech recognition",
+      "sizeMB": 366,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2026-11-10",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_whisper-large-v3-turbo",
+      "name": "Whisper Large V3 Turbo",
+      "huggingFaceId": "onnx-community/whisper-large-v3-turbo",
+      "description": "Whisper Large V3 Turbo model for automatic speech recognition",
+      "sizeMB": 4348,
+      "accuracy": null,
+      "deploymentOptions": [
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2026-12-28"
+    },
+    {
+      "id": "onnx-community_moonshine-base-onnx",
+      "name": "Moonshine Base ONNX",
+      "huggingFaceId": "onnx-community/moonshine-base-ONNX",
+      "description": "Moonshine Base ONNX model for automatic speech recognition",
+      "sizeMB": 541,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2025-01-18"
+    },
+    {
+      "id": "onnx-community_moonshine-tiny-onnx",
+      "name": "Moonshine Tiny ONNX",
+      "huggingFaceId": "onnx-community/moonshine-tiny-ONNX",
+      "description": "Moonshine Tiny ONNX model for automatic speech recognition",
+      "sizeMB": 249,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "speech_recognition"
+        }
+      ],
+      "lastUpdated": "2025-01-17",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_kokoro-82m-onnx",
+      "name": "Kokoro 82M ONNX",
+      "huggingFaceId": "onnx-community/Kokoro-82M-ONNX",
+      "description": "Kokoro 82M ONNX model for text to speech",
+      "sizeMB": 6,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "speech_processing",
+          "subcategory": "text_to_speech"
+        }
+      ],
+      "lastUpdated": "2025-02-07",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_granite-timeseries-patchtst",
+      "name": "Granite Timeseries Patchtst",
+      "huggingFaceId": "onnx-community/granite-timeseries-patchtst",
+      "description": "Granite Timeseries Patchtst model for time series forecasting",
+      "sizeMB": 2,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2024-11-26",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_granite-timeseries-patchtsmixer",
+      "name": "Granite Timeseries Patchtsmixer",
+      "huggingFaceId": "onnx-community/granite-timeseries-patchtsmixer",
+      "description": "Granite Timeseries Patchtsmixer model for time series forecasting",
+      "sizeMB": 1,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2024-11-26",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_test-patchtst",
+      "name": "Test Patchtst",
+      "huggingFaceId": "onnx-community/test-patchtst",
+      "description": "Test Patchtst model for time series forecasting",
+      "sizeMB": 2,
+      "accuracy": null,
+      "deploymentOptions": [
+        "browser",
+        "mobile",
+        "edge",
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "time_series",
+          "subcategory": "forecasting"
+        }
+      ],
+      "lastUpdated": "2024-11-21",
+      "runtime": {
+        "browser": {
+          "framework": "transformers.js",
+          "backend": [
+            "wasm"
+          ],
+          "tested": false
+        }
+      }
+    },
+    {
+      "id": "onnx-community_t5-cnn-25k-onnx",
+      "name": "T5 Cnn 25k ONNX",
+      "huggingFaceId": "onnx-community/t5-cnn-25k-ONNX",
+      "description": "T5 Cnn 25k ONNX model for summarization",
+      "sizeMB": 788,
+      "accuracy": null,
+      "deploymentOptions": [
+        "cloud",
+        "server"
+      ],
+      "frameworks": [
+        "Transformers.js",
+        "ONNX"
+      ],
+      "tasks": [
+        {
+          "category": "natural_language_processing",
+          "subcategory": "summarization"
+        }
+      ],
+      "lastUpdated": "2026-09-18"
     }
   ]
 }
